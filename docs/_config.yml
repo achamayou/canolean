@@ -1,7 +1,6 @@
 title: Canolean
 description: A canonical source formatter for Lean 4
-url: https://achamayou.github.io
-baseurl: /canolean
+url: https://canolean.org
 
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:

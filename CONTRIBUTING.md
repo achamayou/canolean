@@ -75,7 +75,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-The site is then served at <http://127.0.0.1:4000/canolean/>.
+The site is then served at <http://127.0.0.1:4000/>.
 
 ## Pull request guidelines
 
