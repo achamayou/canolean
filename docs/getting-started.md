@@ -11,16 +11,26 @@ nav_order: 2
 - Lean 4.36.0, providing `lean` and `leanc`.
   This version is pinned in `lean-toolchain`, and other Lean versions are not supported.
 
-There are no prebuilt binaries yet, so you need to build from source.
+There are no prebuilt binaries yet, so installation requires both toolchains.
 
-## Build and install
+## Install from crates.io
+
+[Canolean 0.1.1 is available on crates.io](https://crates.io/crates/canolean/0.1.1):
+
+```sh
+cargo install canolean --version 0.1.1
+```
+
+## Build from a repository checkout
 
 ```sh
 cargo build --offline --release
 cargo install --offline --path .
 ```
 
-The crate has no external dependencies, so the build works offline.
+The crate has no external dependencies, so building from a checkout works offline.
+Installing from crates.io requires downloading the crate first.
+Both installation methods build the same binary.
 During the build, `bridge/Frontend.lean` is compiled to a native helper executable and embedded inside the `canolean` binary.
 The helper needs no separate installation, but it still needs the matching Lean shared libraries and `.olean` files at runtime.
 
