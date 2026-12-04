@@ -1,0 +1,25 @@
+name: Unsupported syntax request
+description: Request support for a Lean construct that Canolean currently refuses
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal Lean snippet
+      description: A small Lean example using the refused syntax.
+      render: lean
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error from Canolean
+      description: Paste the exact stderr output from `canolean`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Where does this construct come from (built-in Lean, `Std`, a Lake dependency)?

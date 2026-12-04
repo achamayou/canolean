@@ -1,0 +1,6 @@
+name = "canolean"
+defaultTargets = ["Canolean"]
+
+[[lean_lib]]
+name = "Canolean"
+moreLeanArgs = ["-DwarningAsError=true"]

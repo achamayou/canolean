@@ -1,0 +1,4 @@
+source "https://rubygems.org"
+
+# Local preview only: GitHub Pages builds the site itself and ignores this file.
+gem "github-pages", "~> 233", group: :jekyll_plugins

@@ -1,0 +1,67 @@
+<link rel="icon" type="image/svg+xml" href="{{ "/logo.svg" | relative_url }}">
+<script>
+  (function () {
+    const STORAGE_KEY = 'canolean-theme';
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const stored = (() => {
+      try {
+        const value = localStorage.getItem(STORAGE_KEY);
+        return value === 'dark' || value === 'light' ? value : null;
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      if (window.jtd && typeof jtd.setTheme === 'function') {
+        jtd.setTheme('canolean_' + theme);
+      }
+      const button = document.getElementById('theme-toggle');
+      if (button) {
+        const next = theme === 'dark' ? 'light' : 'dark';
+        button.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        button.setAttribute('aria-label', `Switch to ${next} theme`);
+        button.setAttribute('aria-pressed', String(theme === 'dark'));
+      }
+    }
+
+    applyTheme(stored || (media.matches ? 'dark' : 'light'));
+
+    media.addEventListener('change', (event) => {
+      try {
+        if (localStorage.getItem(STORAGE_KEY)) return;
+      } catch (_) {}
+      applyTheme(event.matches ? 'dark' : 'light');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(document.documentElement.dataset.theme || 'light');
+      const button = document.getElementById('theme-toggle');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch (_) {}
+        applyTheme(next);
+      });
+    });
+  })();
+</script>
+<script type="module">
+  const blocks = document.querySelectorAll('div.language-mermaid.highlighter-rouge, pre > code.language-mermaid');
+  if (blocks.length > 0) {
+    const { render } = await import('https://cdn.jsdelivr.net/npm/pele@1.13.0/dist/pele.js');
+    const fontFamily = getComputedStyle(document.body).fontFamily;
+    for (const block of blocks) {
+      const code = block.matches('code') ? block : block.querySelector('code');
+      const target = block.matches('code') ? block.parentElement : block;
+      if (!code || !target) continue;
+      const div = document.createElement('div');
+      div.className = 'pele-diagram';
+      div.innerHTML = render(code.textContent, { fontFamily }).svg;
+      target.replaceWith(div);
+    }
+  }
+</script>

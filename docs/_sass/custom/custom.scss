@@ -1,0 +1,100 @@
+// Desktop sidebar: a larger, stacked logo.
+// The top bar on narrow screens keeps the wide logo set in _config.yml.
+@media (min-width: 50rem) {
+  .site-header {
+    height: 13rem;
+    max-height: none;
+    border-bottom: 0;
+  }
+
+  .site-logo {
+    background-image: url("../../logo-stacked.svg");
+    background-position: center;
+  }
+
+  .site-nav {
+    padding-top: 1rem;
+  }
+}
+
+.only-dark {
+  display: none;
+}
+
+html[data-theme="dark"] {
+  .only-light {
+    display: none;
+  }
+
+  .only-dark {
+    display: inline;
+  }
+
+  .site-logo {
+    background-image: url("../../logo-dark.svg");
+  }
+
+  @media (min-width: 50rem) {
+    .site-logo {
+      background-image: url("../../logo-stacked-dark.svg");
+      background-position: center;
+    }
+  }
+}
+
+.theme-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  padding-right: 0.5rem;
+}
+
+.theme-toggle {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: $link-color;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+html[data-theme="dark"] p.note {
+  border-left-color: #5a9bd5;
+  background: rgba(90, 155, 213, 0.12);
+
+  &::before {
+    color: #79b0e3;
+  }
+}
+
+.pele-diagram {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0;
+
+  --pele-bg: #ffffff;
+  --pele-fg: #183a5a;
+  --pele-muted: #59636e;
+  --pele-line: #2b5c8f;
+  --pele-surface: #eef4fa;
+  --pele-surface-alt: #e8f0f8;
+  --pele-border: #8fb0d3;
+  --pele-accent: #2b5c8f;
+
+  svg {
+    max-height: 28rem;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+  }
+}
+
+html[data-theme="dark"] .pele-diagram {
+  --pele-bg: #0d1117;
+  --pele-fg: #e6edf3;
+  --pele-muted: #8b949e;
+  --pele-line: #5a9bd5;
+  --pele-surface: #1b2028;
+  --pele-surface-alt: #141a22;
+  --pele-border: #30363d;
+  --pele-accent: #79b0e3;
+}

@@ -1,0 +1,199 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CCF_REVISION: 92628fd2c8028dea5d85995c32a2f7aad6913138
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Lean and check specification and guard semantics
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          leanchecker: ${{ runner.os == 'Linux' }}
+          leanchecker-args: --fresh Canolean
+          axiom-audit: ${{ runner.os == 'Linux' }}
+
+      - name: Export the native Windows Lean path for Cargo
+        if: runner.os == 'Windows'
+        shell: bash
+        run: cygpath -w "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check that the grammar data is current
+        if: runner.os == 'Linux'
+        run: |
+          lean grammar/Extract.lean
+          if ! git diff --exit-code -- grammar; then
+            echo "::error::grammar/ differs from what the pinned toolchain generates. Run 'lean grammar/Extract.lean' and commit the result."
+            exit 1
+          fi
+
+      - name: Check zero external dependencies
+        if: runner.os == 'Linux'
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+
+          meta = json.loads(
+              subprocess.check_output(
+                  ["cargo", "metadata", "--offline", "--format-version", "1"],
+                  text=True,
+              )
+          )
+          packages = meta["packages"]
+          if len(packages) != 1 or packages[0]["name"] != "canolean":
+              sys.exit(f"Expected only canolean in cargo metadata, found: {[p['name'] for p in packages]}")
+          deps = packages[0]["dependencies"]
+          if deps:
+              sys.exit(f"External dependencies are not allowed: {[d['name'] for d in deps]}")
+          nodes = meta["resolve"]["nodes"]
+          if len(nodes) != 1 or nodes[0]["deps"]:
+              sys.exit(f"Unexpected resolved dependency graph: {nodes}")
+          PY
+
+      - name: Check Rust formatting
+        if: runner.os == 'Linux'
+        run: cargo fmt --check
+
+      - name: Check Clippy and forbid unsafe code
+        run: cargo clippy --offline --all-targets -- -D warnings -F unsafe_code
+
+      - name: Check rustdoc
+        if: runner.os == 'Linux'
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --offline --no-deps --document-private-items
+
+      - name: Check MSRV
+        if: runner.os == 'Linux'
+        run: |
+          msrv="$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)"
+          test -n "$msrv"
+          rustup toolchain install "$msrv" --profile minimal
+          cargo "+$msrv" check --offline --all-targets
+
+      - name: Build and test
+        run: cargo test --offline --release -- --test-threads=1
+
+      - name: Check Lean formatting
+        if: runner.os == 'Linux'
+        run: cargo run --offline --release -- --check --lake Canolean.lean Canolean examples/Imported.lean
+
+      - name: Check out the pinned CCF corpus
+        if: runner.os == 'Linux'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: microsoft/CCF
+          ref: ${{ env.CCF_REVISION }}
+          path: ccf-corpus
+          sparse-checkout: |
+            lean
+            tests/cft_scenarios
+
+      - name: Format the CCF corpus
+        if: runner.os == 'Linux'
+        env:
+          CANOLEAN_CCF_CORPUS: ${{ github.workspace }}/ccf-corpus
+        run: cargo test --offline --release --test ccf_corpus -- --ignored --nocapture
+
+      - name: Test the layout rules against Lean
+        if: runner.os == 'Linux'
+        env:
+          CANOLEAN_CCF_CORPUS: ${{ github.workspace }}/ccf-corpus
+          # Every fifth file of Lean's own sources, to keep the job short.
+          CANOLEAN_SOURCES_STRIDE: 5
+        run: |
+          cargo test --offline --release --test layout_rules -- \
+            --ignored --nocapture
+
+  proofs:
+    name: Proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Nightly release built from the Aeneas revision pinned in proofs/check.sh.
+      # It bundles the matching Charon binaries and a prebuilt Lean backend.
+      AENEAS_RELEASE: nightly-2026.11.30-b434e6e
+      AENEAS_RELEASE_SHA256: c53d0b3d90d6fc5b87aebbdb02c3bb1b62827eda8d40f9dbee0c9745e7cea0d9
+      AENEAS_HOME: ${{ github.workspace }}/../aeneas
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Free disk space for Mathlib and the toolchains
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+
+      - name: Install elan
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-github-cache: false
+
+      - name: Install the Rust extraction toolchain
+        run: |
+          toolchain="$(sed -n 's/^export RUSTUP_TOOLCHAIN=//p' proofs/check.sh)"
+          test -n "$toolchain"
+          rustup toolchain install "$toolchain" --profile minimal \
+            --component rustc-dev,llvm-tools,rust-src
+
+      - name: Set up the pinned Aeneas and Charon
+        run: |
+          set -euo pipefail
+          aeneas_revision="$(sed -n 's/^expected_aeneas=//p' proofs/check.sh)"
+          charon_revision="$(sed -n 's/^expected_charon=//p' proofs/check.sh)"
+
+          checkout() {
+            git init -q "$2"
+            git -C "$2" fetch -q --depth 1 "https://github.com/AeneasVerif/$1" "$3"
+            git -C "$2" checkout -q FETCH_HEAD
+          }
+          checkout aeneas "$AENEAS_HOME" "$aeneas_revision"
+          test "$(tail -1 "$AENEAS_HOME/charon-pin")" = "$charon_revision"
+          checkout charon "$AENEAS_HOME/charon" "$charon_revision"
+
+          release="$RUNNER_TEMP/aeneas-release"
+          mkdir -p "$release"
+          curl -sSfL -o "$release.tar.gz" \
+            "https://github.com/AeneasVerif/aeneas/releases/download/$AENEAS_RELEASE/aeneas-linux-x86_64.tar.gz"
+          echo "$AENEAS_RELEASE_SHA256  $release.tar.gz" | sha256sum -c -
+          tar -xzf "$release.tar.gz" -C "$release"
+
+          mkdir -p "$AENEAS_HOME/bin" "$AENEAS_HOME/charon/bin"
+          mv "$release/aeneas" "$AENEAS_HOME/bin/"
+          mv "$release/charon" "$release/charon-driver" "$AENEAS_HOME/charon/bin/"
+          mv "$release/backends/lean/.lake" "$AENEAS_HOME/backends/lean/"
+          rm -rf "$release" "$release.tar.gz"
+
+      - name: Fetch the Mathlib cache for the Aeneas Lean backend
+        working-directory: ${{ env.AENEAS_HOME }}/backends/lean
+        run: lake exe cache get
+
+      - name: Extract the Rust core and check the proofs
+        run: bash proofs/check.sh
+
+      - name: Check that the committed proof artifacts are current
+        run: |
+          if ! git diff --exit-code -- proofs/llbc proofs/generated; then
+            echo "::error::Extraction changed proofs/llbc or proofs/generated. Run proofs/check.sh with the Aeneas release in ci.yml and commit the result."
+            exit 1
+          fi

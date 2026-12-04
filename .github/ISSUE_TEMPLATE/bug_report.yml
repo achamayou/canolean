@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a formatting, parse-preservation, canonicality, or CLI bug
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior (for example, non-idempotent output, altered parse, crash, or CLI error).
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Lean input
+      description: A small self-contained Lean snippet that reproduces the issue.
+      render: lean
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command invoked
+      placeholder: "canolean --bundled-only path/to/File.lean"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Actual output or error
+      render: text
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Output of `canolean --version`, `lean --version`, and your OS.

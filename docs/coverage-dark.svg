@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 292" width="800" height="292" role="img" aria-label="Canolean certified coverage across corpora">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+  .title { font-size: 14px; font-weight: 600; fill: #e6edf3; }
+  .subtitle { font-size: 11px; fill: #8b949e; }
+  .label { font-size: 12px; fill: #e6edf3; }
+  .label-agg { font-size: 12px; font-weight: 600; fill: #e6edf3; }
+  .pct { font-size: 12px; font-weight: 600; fill: #e6edf3; }
+  .frac { font-size: 11px; fill: #8b949e; }
+  .tick { font-size: 10px; fill: #7d8590; }
+</style>
+<rect width="800" height="292" fill="#0d1117"/>
+<text x="16" y="26" class="title">Certified coverage across corpora</text>
+<text x="16" y="43" class="subtitle">canolean --bundled-only · Lean 4.36.0 · remaining refusals are macros, syntax quotations, or elaborators</text>
+<rect x="634" y="17" width="9" height="9" rx="1.5" fill="#5a9bd5"/>
+<text x="648" y="25" class="subtitle">core</text>
+<rect x="684" y="17" width="9" height="9" rx="1.5" fill="#9cc7ee"/>
+<text x="698" y="25" class="subtitle">+ --ext verso</text>
+<line x1="16" y1="54" x2="784" y2="54" stroke="#30363d" stroke-width="0.75"/>
+<text x="16" y="84.5" class="label">microsoft/CCF</text>
+<rect x="188" y="72" width="420" height="16" rx="1.5" fill="#1b2028"/>
+<rect x="188" y="72" width="420.00" height="16" rx="1.5" fill="#5a9bd5"/>
+<line x1="293.00" y1="72" x2="293.00" y2="88" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="398.00" y1="72" x2="398.00" y2="88" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="503.00" y1="72" x2="503.00" y2="88" stroke="#0d1117" stroke-width="1.5"/>
+<text x="666" y="84.5" text-anchor="end" class="pct">100.0%</text>
+<text x="784" y="84.5" text-anchor="end" class="frac">159 / 159</text>
+<text x="16" y="114.5" class="label">Lean 4.36.0 · Std</text>
+<rect x="188" y="102" width="420" height="16" rx="1.5" fill="#1b2028"/>
+<rect x="188" y="102" width="406.51" height="16" rx="1.5" fill="#9cc7ee"/>
+<rect x="188" y="102" width="400.60" height="16" rx="1.5" fill="#5a9bd5"/>
+<line x1="293.00" y1="102" x2="293.00" y2="118" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="398.00" y1="102" x2="398.00" y2="118" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="503.00" y1="102" x2="503.00" y2="118" stroke="#0d1117" stroke-width="1.5"/>
+<text x="666" y="114.5" text-anchor="end" class="pct">96.8%</text>
+<text x="784" y="114.5" text-anchor="end" class="frac">482 / 498</text>
+<text x="16" y="144.5" class="label">Lean 4.36.0 · Init</text>
+<rect x="188" y="132" width="420" height="16" rx="1.5" fill="#1b2028"/>
+<rect x="188" y="132" width="389.15" height="16" rx="1.5" fill="#9cc7ee"/>
+<rect x="188" y="132" width="365.85" height="16" rx="1.5" fill="#5a9bd5"/>
+<line x1="293.00" y1="132" x2="293.00" y2="148" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="398.00" y1="132" x2="398.00" y2="148" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="503.00" y1="132" x2="503.00" y2="148" stroke="#0d1117" stroke-width="1.5"/>
+<text x="666" y="144.5" text-anchor="end" class="pct">92.7%</text>
+<text x="784" y="144.5" text-anchor="end" class="frac">618 / 667</text>
+<text x="16" y="174.5" class="label">Lean 4.36.0 · Lake</text>
+<rect x="188" y="162" width="420" height="16" rx="1.5" fill="#1b2028"/>
+<rect x="188" y="162" width="364.34" height="16" rx="1.5" fill="#9cc7ee"/>
+<rect x="188" y="162" width="346.63" height="16" rx="1.5" fill="#5a9bd5"/>
+<line x1="293.00" y1="162" x2="293.00" y2="178" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="398.00" y1="162" x2="398.00" y2="178" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="503.00" y1="162" x2="503.00" y2="178" stroke="#0d1117" stroke-width="1.5"/>
+<text x="666" y="174.5" text-anchor="end" class="pct">86.7%</text>
+<text x="784" y="174.5" text-anchor="end" class="frac">144 / 166</text>
+<text x="16" y="204.5" class="label">Lean 4.36.0 · Lean</text>
+<rect x="188" y="192" width="420" height="16" rx="1.5" fill="#1b2028"/>
+<rect x="188" y="192" width="309.21" height="16" rx="1.5" fill="#9cc7ee"/>
+<rect x="188" y="192" width="306.52" height="16" rx="1.5" fill="#5a9bd5"/>
+<line x1="293.00" y1="192" x2="293.00" y2="208" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="398.00" y1="192" x2="398.00" y2="208" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="503.00" y1="192" x2="503.00" y2="208" stroke="#0d1117" stroke-width="1.5"/>
+<text x="666" y="204.5" text-anchor="end" class="pct">73.6%</text>
+<text x="784" y="204.5" text-anchor="end" class="frac">921 / 1,251</text>
+<line x1="16" y1="220" x2="784" y2="220" stroke="#30363d" stroke-width="0.75"/>
+<text x="16" y="244.5" class="label-agg">Lean 4.36.0 total</text>
+<rect x="188" y="232" width="420" height="16" rx="1.5" fill="#1b2028"/>
+<rect x="188" y="232" width="352.17" height="16" rx="1.5" fill="#bcc4ce"/>
+<rect x="188" y="232" width="342.57" height="16" rx="1.5" fill="#8b949e"/>
+<line x1="293.00" y1="232" x2="293.00" y2="248" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="398.00" y1="232" x2="398.00" y2="248" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="503.00" y1="232" x2="503.00" y2="248" stroke="#0d1117" stroke-width="1.5"/>
+<text x="666" y="244.5" text-anchor="end" class="pct">83.8%</text>
+<text x="784" y="244.5" text-anchor="end" class="frac">2,165 / 2,582</text>
+<line x1="188" y1="260" x2="608" y2="260" stroke="#30363d" stroke-width="0.75"/>
+<text x="188.00" y="274" text-anchor="start" class="tick">0%</text>
+<text x="293.00" y="274" text-anchor="middle" class="tick">25%</text>
+<text x="398.00" y="274" text-anchor="middle" class="tick">50%</text>
+<text x="503.00" y="274" text-anchor="middle" class="tick">75%</text>
+<text x="608.00" y="274" text-anchor="end" class="tick">100%</text>
+</svg>

@@ -1,0 +1,19 @@
+[package]
+name = "canolean"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A bounded canonical Lean 4 source formatter using Lean's real parser"
+license = "MIT"
+homepage = "https://achamayou.github.io/canolean/"
+repository = "https://github.com/achamayou/canolean"
+readme = "README.md"
+keywords = ["lean", "lean4", "formatter", "canonical"]
+categories = ["development-tools", "command-line-utilities"]
+exclude = ["proofs/", "docs/", ".github/"]
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

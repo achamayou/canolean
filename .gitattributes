@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.lean text eol=lf
+*.rs text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.grammar text eol=lf
+*.vocabulary text eol=lf
+*.llbc text eol=lf

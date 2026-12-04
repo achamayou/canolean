@@ -1,0 +1,1827 @@
+token !
+token !=
+token !~>
+token #
+token #'
+token #[
+token #check
+token #check_assertions
+token #check_failure
+token #check_simp
+token #check_tactic
+token #check_tactic_failure
+token #discr_tree_key
+token #discr_tree_simp_key
+token #dump_async_env_state
+token #eval
+token #eval!
+token #exit
+token #grind_lint
+token #guard
+token #guard_expr
+token #guard_msgs
+token #guard_panic
+token #import_path
+token #info_trees
+token #postprocess_traces
+token #print
+token #reduce
+token #show_deprecated_modules
+token #synth
+token #time
+token #v[
+token #version
+token #where
+token #widget
+token #with_exporting
+token $
+token %
+token %[
+token &
+token &&
+token &&&
+token (
+token )
+token *
+token *...
+token *...*
+token *...<
+token *...=
+token *>
+token +
+token ++
+token +1]
+token ,
+token ,*
+token ,*,?
+token ,+
+token ,+,?
+token -
+token ->
+token -[
+token .
+token .(
+token .*
+token .+
+token ..
+token ...
+token ...*
+token ...<
+token ...=
+token .{
+token /
+token /-!
+token /--
+token /.
+token //
+token /\
+token :
+token ::
+token :=
+token :=~
+token :=ₐ
+token :=ₛ
+token :~
+token :ₐ
+token :ₛ
+token ;
+token ;*
+token <
+token <$>
+token <&&>
+token <&>
+token <*
+token <*>
+token <+
+token <+:
+token <-
+token <->
+token <...
+token <...*
+token <...<
+token <...=
+token <:+
+token <:+:
+token <;>
+token <<<
+token <=
+token <=<
+token <|
+token <|>
+token <||>
+token =
+token =/=
+token =<<
+token ==
+token =>
+token =?=
+token =~
+token =ₐ
+token =ₛ
+token >
+token >=
+token >=>
+token >>
+token >>=
+token >>>
+token ?
+token @
+token @&
+token @[
+token EStack⟨
+token Macro.trace[
+token Prop
+token Sort
+token StateRefT
+token Type
+token [
+token \
+token \/
+token ]
+token ]'
+token ^
+token ^^
+token ^^^
+token _
+token __dir__
+token __name__
+token `
+token `(
+token `(binderPred|
+token `(conv|
+token `(grind_filter|
+token `(grind_mod|
+token `(grind_ref|
+token `(grind|
+token `(json|
+token `(mcasesPat|
+token `(mintroPat|
+token `(mrefinePat|
+token `(mrevertPat|
+token `(rawStx|
+token `(rcasesPat|
+token `(rintroPat|
+token `(sym_discharger|
+token `(sym_dsimp_field|
+token `(sym_dsimproc|
+token `(sym_simp_field|
+token `(sym_simproc|
+token `(tactic|
+token `(vcgenDischarge|
+token `+
+token `@
+token abbrev
+token add_decl_doc
+token all
+token assert!
+token assert_not_exists
+token assert_not_imported
+token at
+token attribute
+token aux_def
+token axiom
+token bif
+token binder_predicate
+token binop%
+token binop_lazy%
+token binrel%
+token binrel_no_prop%
+token break
+token builtin_cbv_simproc
+token builtin_cbv_simproc_decl
+token builtin_cbv_simproc_pattern%
+token builtin_dsimproc
+token builtin_dsimproc_decl
+token builtin_facet
+token builtin_grind_propagator
+token builtin_initialize
+token builtin_simproc
+token builtin_simproc_decl
+token builtin_simproc_pattern%
+token by
+token by?
+token by_elab
+token calc
+token catch
+token cbv_eval
+token cbv_simproc
+token cbv_simproc_decl
+token cbv_simproc_pattern%
+token class
+token clear%
+token coinductive
+token coinductive_fixpoint
+token configuration
+token continue
+token contract_eposts%
+token custom_data
+token data_type
+token date(
+token datespec(
+token datetime(
+token dbg_trace
+token debug_assert!
+token decl_name%
+token declare_bitwise_int_theorems
+token declare_bitwise_uint_theorems
+token declare_command_config_elab
+token declare_command_config_elab_legacy
+token declare_config_elab
+token declare_config_elab_legacy
+token declare_core_config_elab
+token declare_decidable_int_quantifiers
+token declare_decidable_uint_quantifiers
+token declare_eval_bin
+token declare_eval_bin_bitwise
+token declare_eval_bin_bool_pred
+token declare_int_theorems
+token declare_simp_like_tactic
+token declare_sint_simprocs
+token declare_syntax_cat
+token declare_term_config_elab
+token declare_uint_simprocs
+token declare_uint_theorems
+token decreasing_by
+token def
+token def_eval_config_item
+token default_or_ofNonempty%
+token deprecated_module
+token deprecated_syntax
+token derive_eval_expr_instance_using_meta_eval
+token deriving
+token do
+token docs_to_verso
+token dsimproc
+token dsimproc_decl
+token elab
+token elabToSyntax%
+token elab_rules
+token elab_stx_quot
+token else
+token end
+token end_local_scope
+token ensure_eval_expr_instance
+token ensure_eval_term_expr_instances
+token ensure_eval_term_instance
+token ensure_expected_type%
+token ensure_type_of%
+token estack⟨
+token eval_prec
+token eval_prio
+token eval_ver%
+token exact?%
+token example
+token exists
+token export
+token extends
+token extern_lib
+token f!
+token facet_data
+token family_def
+token finally
+token for
+token for_in%
+token for_in'%
+token forall
+token from
+token fun
+token gen_injective_theorems%
+token generalizing
+token get_config?
+token grind_annotated
+token grind_pattern
+token grind_propagator
+token have
+token haveI
+token hiding
+token html%
+token hydrate_opaque_type
+token idbg
+token if
+token import
+token in
+token include
+token include_str
+token inductive
+token inductive_fixpoint
+token inferInstanceAs
+token infix
+token infixl
+token infixr
+token init_grind_norm
+token init_quot
+token initialize
+token input_dir
+token input_file
+token instance
+token json%
+token leading_parser
+token lean_exe
+token lean_lib
+token leftact%
+token let
+token letI
+token let_delayed
+token let_expr
+token let_fun
+token let_mvar%
+token let_tmp
+token let_λ
+token library_data
+token library_facet
+token local
+token logNamedError
+token logNamedErrorAt
+token logNamedWarning
+token logNamedWarningAt
+token m!
+token macro
+token macro_rules
+token match
+token match_expr
+token matches
+token max_prec
+token meta
+token mod_cast
+token module
+token module_data
+token module_facet
+token monotonicity_by
+token mut
+token mutual
+token namespace
+token nat_lit
+token no_error_if_unused%
+token no_implicit_lambda%
+token no_index
+token nofun
+token nomatch
+token noncomputable
+token nonempty_type
+token nonrec
+token norm_cast_add_elim
+token notation
+token offset(
+token omit
+token opaque
+token open
+token package
+token package_data
+token package_facet
+token panic!
+token partial
+token partial_fixpoint
+token post_update
+token postfix
+token postprocess_traces
+token post⟨
+token prefix
+token prelude
+token println!
+token private
+token private_decl%
+token protected
+token public
+token recall
+token recall?
+token recommended_spelling
+token register_builtin_option
+token register_error_explanation
+token register_grind_attr
+token register_label_attr
+token register_linter_set
+token register_option
+token register_parser_alias
+token register_simp_attr
+token register_sym_dsimp
+token register_sym_simp
+token register_sym_simp_attr
+token register_tactic_tag
+token register_try?_tactic
+token renaming
+token repeat
+token reportDbgIssue!
+token reportEMatchIssue!
+token reportIssue!
+token reprove
+token require
+token reset_grind_attrs%
+token return
+token rightact%
+token run_cmd
+token run_elab
+token run_io
+token run_meta
+token s!
+token satisfies_binder_pred%
+token scoped
+token script
+token seal
+token section
+token sepBy(
+token sepBy1(
+token set_library_suggestions
+token set_option
+token show
+token show_panel_widgets
+token show_term
+token show_term_elab
+token simproc
+token simproc_decl
+token simproc_pattern%
+token skip
+token sorry
+token spred(
+token store_traces_as
+token struct_inst_default%
+token structure
+token suffices
+token syntax
+token tactic_alt
+token tactic_extension
+token tactic_name
+token tactic_tag
+token target
+token term(
+token termination_by
+token termination_by?
+token test_extern
+token then
+token theorem
+token throwError
+token throwErrorAt
+token throwNamedError
+token throwNamedErrorAt
+token time(
+token timezone(
+token trace[
+token trace_goal[
+token trailing_parser
+token try
+token type_of%
+token unicode(
+token unif_hint
+token universe
+token unless
+token unlock_limits
+token unop%
+token unreachable!
+token unsafe
+token unseal
+token until
+token using
+token using!
+token v!
+token value_of%
+token variable
+token wait_for_cancel_once_command
+token wait_for_expected_type%
+token wait_if_contains_mvar%
+token wait_if_type_contains_mvar%
+token wait_if_type_mvar%
+token where
+token while
+token with
+token with_annotate_term
+token with_decl_name%
+token with_weak_namespace
+token without_expected_type
+token wp⟦
+token zoned(
+token {
+token |
+token |*
+token |>
+token |>.
+token ||
+token |||
+token }
+token ~
+token ~>
+token ~m
+token ~~~
+token ¬
+token ·
+token ×
+token ×'
+token Σ
+token Σ'
+token λ
+token •
+token ‹
+token ›
+token ⁻¹
+token ←
+token ↑
+token →
+token →ₑ
+token →ₚ
+token ↓
+token ↔
+token ↥
+token ↦
+token ⇐
+token ⇑
+token ⇒
+token ⇓
+token ⇓?
+token ⇨
+token ∀
+token ∃
+token ∅
+token ∈
+token ∉
+token ∎
+token ∘
+token ∣
+token ∧
+token ∧ₑ
+token ∧ₚ
+token ∨
+token ∩
+token ∪
+token ≃
+token ≈
+token ≍
+token ≟
+token ≠
+token ≤
+token ≥
+token ⊂
+token ⊃
+token ⊆
+token ⊇
+token ⊑
+token ⊓
+token ⊔
+token ⊕
+token ⊕'
+token ⊢
+token ⊢ₑ
+token ⊢ₚ
+token ⊢ₛ
+token ⊣⊢ₛ
+token ⊤
+token ⊥
+token ⋯
+token ⌜
+token ⌝
+token □
+token ▸
+token ◾
+token ✓
+token ⟦
+token ⟧
+token ⟨
+token ⟩
+token ⦃
+token ⦄
+token ⨅
+token ⨆
+member attr Lean.Attr.coe
+member attr Lean.Linter.EnvLinter.builtin_env_linter
+member attr Lean.Parser.Attr.cbvSimprocAttr
+member attr Lean.Parser.Attr.cbvSimprocBuiltinAttr
+member attr Lean.Parser.Attr.cbv_eval
+member attr Lean.Parser.Attr.class
+member attr Lean.Parser.Attr.default_instance
+member attr Lean.Parser.Attr.export
+member attr Lean.Parser.Attr.ext
+member attr Lean.Parser.Attr.extern
+member attr Lean.Parser.Attr.grind
+member attr Lean.Parser.Attr.grind!
+member attr Lean.Parser.Attr.grind!?
+member attr Lean.Parser.Attr.grind?
+member attr Lean.Parser.Attr.instance
+member attr Lean.Parser.Attr.lia
+member attr Lean.Parser.Attr.lia!
+member attr Lean.Parser.Attr.lia!?
+member attr Lean.Parser.Attr.lia?
+member attr Lean.Parser.Attr.macro
+member attr Lean.Parser.Attr.method_specs_simp
+member attr Lean.Parser.Attr.norm_cast
+member attr Lean.Parser.Attr.recursor
+member attr Lean.Parser.Attr.sevalprocAttr
+member attr Lean.Parser.Attr.sevalprocBuiltinAttr
+member attr Lean.Parser.Attr.simp
+member attr Lean.Parser.Attr.simple
+member attr Lean.Parser.Attr.simprocAttr
+member attr Lean.Parser.Attr.simprocBuiltinAttr
+member attr Lean.Parser.Attr.spec
+member attr Lean.Parser.Attr.specialize
+member attr Lean.Parser.Attr.tactic_alt
+member attr Lean.Parser.Attr.tactic_name
+member attr Lean.Parser.Attr.tactic_tag
+member attr Lean.Parser.Attr.wf_preprocess
+member attr Lean.Parser.grindPropagatorBuiltinAttr
+member attr Lean.PrettyPrinter.Delaborator.attrApp_delab_
+member attr Lean.builtin_command_code_action
+member attr Lean.command_code_action
+member attr Lean.deprecated
+member attr Lean.deprecated_arg
+member attr Lean.suggest_for
+member attr Lean.univ_out_params
+member attr attr.pseudo.antiquot
+member binderPred Lean.binderPred<_
+member binderPred Lean.binderPred>_
+member binderPred Lean.binderPred∈_
+member binderPred Lean.binderPred∉_
+member binderPred Lean.binderPred≠_
+member binderPred Lean.binderPred≤_
+member binderPred Lean.binderPred≥_
+member binderPred Lean.binderPred⊂_
+member binderPred Lean.binderPred⊃_
+member binderPred Lean.binderPred⊆_
+member binderPred Lean.binderPred⊇_
+member binderPred binderPred.pseudo.antiquot
+member command Lake.DSL.externLibCommand
+member command Lake.DSL.inputDirCommand
+member command Lake.DSL.inputFileCommand
+member command Lake.DSL.leanExeCommand
+member command Lake.DSL.leanLibCommand
+member command Lake.DSL.libraryFacetDecl
+member command Lake.DSL.metaIf
+member command Lake.DSL.moduleFacetDecl
+member command Lake.DSL.packageCommand
+member command Lake.DSL.packageFacetDecl
+member command Lake.DSL.postUpdateDecl
+member command Lake.DSL.requireDecl
+member command Lake.DSL.scriptDecl
+member command Lake.DSL.targetCommand
+member command Lake.builtinFacetCommand
+member command Lake.configDecl
+member command Lake.customDataDecl
+member command Lake.dataTypeDecl
+member command Lake.facetDataDecl
+member command Lake.familyDef
+member command Lake.hydrateOpaqueTypeCmd
+member command Lake.libraryDataDecl
+member command Lake.moduleDataDecl
+member command Lake.nonemptyTypeCmd
+member command Lake.packageDataDecl
+member command Lean.Elab.Command.aux_def
+member command Lean.Elab.Command.reprove
+member command Lean.Elab.ConfigEval.declareCommandConfig
+member command Lean.Elab.ConfigEval.declareCoreConfigElab
+member command Lean.Elab.ConfigEval.declareTacticConfig
+member command Lean.Elab.ConfigEval.declareTermConfigElab
+member command Lean.Elab.ConfigEval.defEvalConfigItemCmd
+member command Lean.Elab.ConfigEval.deriveEvalExprUsingMeta
+member command Lean.Elab.ConfigEval.ensureEvalExprInstance
+member command Lean.Elab.ConfigEval.ensureEvalTermExprInstances
+member command Lean.Elab.ConfigEval.ensureEvalTermInstance
+member command Lean.Elab.Tactic.commandConfigElab
+member command Lean.Elab.Tactic.configElab
+member command Lean.Elab.Term.Quotation.commandElab_stx_quot_
+member command Lean.Grind.grindLintCheck
+member command Lean.Grind.grindLintInspect
+member command Lean.Grind.grindLintMute
+member command Lean.Grind.grindLintSkip
+member command Lean.Linter.command_Register_linter_set_:=_
+member command Lean.Meta.Sym.DSimp.commandDeclare_eval_bin__
+member command Lean.Meta.Sym.DSimp.commandDeclare_eval_bin_bitwise__
+member command Lean.Meta.Sym.DSimp.commandDeclare_eval_bin_bool_pred__
+member command Lean.Meta.Sym.Simp.commandDeclare_eval_bin__
+member command Lean.Meta.Sym.Simp.commandDeclare_eval_bin_bitwise__
+member command Lean.Meta.Sym.Simp.commandDeclare_eval_bin_bool_pred__
+member command Lean.Option.registerBuiltinOption
+member command Lean.Option.registerOption
+member command Lean.Parser.Command.InternalSyntax.end_local_scope
+member command Lean.Parser.Command.addDocString
+member command Lean.Parser.Command.assertNotExists
+member command Lean.Parser.Command.assertNotImported
+member command Lean.Parser.Command.attribute
+member command Lean.Parser.Command.binderPredicate
+member command Lean.Parser.Command.check
+member command Lean.Parser.Command.checkAssertions
+member command Lean.Parser.Command.check_failure
+member command Lean.Parser.Command.classAbbrev
+member command Lean.Parser.Command.declaration
+member command Lean.Parser.Command.deprecatedSyntax
+member command Lean.Parser.Command.deprecated_module
+member command Lean.Parser.Command.deriving
+member command Lean.Parser.Command.docs_to_verso
+member command Lean.Parser.Command.dumpAsyncEnvState
+member command Lean.Parser.Command.elab
+member command Lean.Parser.Command.elab_rules
+member command Lean.Parser.Command.end
+member command Lean.Parser.Command.eval
+member command Lean.Parser.Command.evalBang
+member command Lean.Parser.Command.exit
+member command Lean.Parser.Command.export
+member command Lean.Parser.Command.genInjectiveTheorems
+member command Lean.Parser.Command.grindAnnotated
+member command Lean.Parser.Command.grindPattern
+member command Lean.Parser.Command.guardCmd
+member command Lean.Parser.Command.guardExprCmd
+member command Lean.Parser.Command.import
+member command Lean.Parser.Command.importPath
+member command Lean.Parser.Command.in
+member command Lean.Parser.Command.include
+member command Lean.Parser.Command.initGrindNorm
+member command Lean.Parser.Command.init_quot
+member command Lean.Parser.Command.initialize
+member command Lean.Parser.Command.macro
+member command Lean.Parser.Command.macro_rules
+member command Lean.Parser.Command.mixfix
+member command Lean.Parser.Command.moduleDoc
+member command Lean.Parser.Command.mutual
+member command Lean.Parser.Command.namespace
+member command Lean.Parser.Command.notation
+member command Lean.Parser.Command.omit
+member command Lean.Parser.Command.open
+member command Lean.Parser.Command.print
+member command Lean.Parser.Command.printAxioms
+member command Lean.Parser.Command.printEqns
+member command Lean.Parser.Command.printSig
+member command Lean.Parser.Command.printTacTags
+member command Lean.Parser.Command.recallCmd
+member command Lean.Parser.Command.recallQuestionCmd
+member command Lean.Parser.Command.recommended_spelling
+member command Lean.Parser.Command.registerErrorExplanationStx
+member command Lean.Parser.Command.registerGrindAttr
+member command Lean.Parser.Command.registerLabelAttr
+member command Lean.Parser.Command.registerSimpAttr
+member command Lean.Parser.Command.registerSymDSimp
+member command Lean.Parser.Command.registerSymSimp
+member command Lean.Parser.Command.registerSymSimpAttr
+member command Lean.Parser.Command.registerTryTactic
+member command Lean.Parser.Command.register_tactic_tag
+member command Lean.Parser.Command.section
+member command Lean.Parser.Command.set_option
+member command Lean.Parser.Command.showDeprecatedModules
+member command Lean.Parser.Command.syntax
+member command Lean.Parser.Command.syntaxAbbrev
+member command Lean.Parser.Command.syntaxCat
+member command Lean.Parser.Command.synth
+member command Lean.Parser.Command.tactic_extension
+member command Lean.Parser.Command.universe
+member command Lean.Parser.Command.unlock_limits
+member command Lean.Parser.Command.variable
+member command Lean.Parser.Command.version
+member command Lean.Parser.Command.where
+member command Lean.Parser.Command.withExporting
+member command Lean.Parser.Command.withWeakNamespace
+member command Lean.Parser.Tactic.declareSimpLikeTactic
+member command Lean.Parser.Tactic.normCastAddElim
+member command Lean.Parser.cbvSimprocPattern
+member command Lean.Parser.cbvSimprocPatternBuiltin
+member command Lean.Parser.checkSimp
+member command Lean.Parser.checkSimpFailure
+member command Lean.Parser.checkTactic
+member command Lean.Parser.checkTacticFailure
+member command Lean.Parser.commandSeal__
+member command Lean.Parser.commandUnseal__
+member command Lean.Parser.command_Builtin_cbv_simproc_decl_(_):=_
+member command Lean.Parser.command_Builtin_dsimproc_decl_(_):=_
+member command Lean.Parser.command_Builtin_grind_propagator____:=_
+member command Lean.Parser.command_Builtin_simproc_decl_(_):=_
+member command Lean.Parser.command_Cbv_simproc_decl_(_):=_
+member command Lean.Parser.command_Dsimproc_decl_(_):=_
+member command Lean.Parser.command_Grind_propagator___(_):=_
+member command Lean.Parser.command_Simproc_decl_(_):=_
+member command Lean.Parser.command__Builtin_cbv_simproc____(_):=_
+member command Lean.Parser.command__Builtin_dsimproc__[_]_(_):=_
+member command Lean.Parser.command__Builtin_simproc__[_]_(_):=_
+member command Lean.Parser.command__Cbv_simproc____(_):=_
+member command Lean.Parser.command__Dsimproc__[_]_(_):=_
+member command Lean.Parser.command__Simproc__[_]_(_):=_
+member command Lean.Parser.discrTreeKeyCmd
+member command Lean.Parser.discrTreeSimpKeyCmd
+member command Lean.Parser.resetGrindAttrs
+member command Lean.Parser.simprocPattern
+member command Lean.Parser.simprocPatternBuiltin
+member command Lean.Parser.timeCmd
+member command Lean.PostprocessTraces.postprocessStoredTracesCmd
+member command Lean.PostprocessTraces.postprocessTracesCmd
+member command Lean.PostprocessTraces.storeTracesAsCmd
+member command Lean.Server.Test.Cancel.commandWait_for_cancel_once_command_
+member command Lean.Widget.showPanelWidgetsCmd
+member command Lean.Widget.widgetCmd
+member command Lean.commandDeclare_sint_simprocs_
+member command Lean.commandDeclare_uint_simprocs_
+member command Lean.command__Unif_hint____Where_|_-⊢__
+member command Lean.guardMsgsCmd
+member command Lean.guardPanicCmd
+member command Lean.infoTreesCmd
+member command Lean.reduceCmd
+member command Lean.runCmd
+member command Lean.runElab
+member command Lean.runMeta
+member command Lean.setLibrarySuggestionsCmd
+member command Lean.testExternCmd
+member command command.pseudo.antiquot
+member command commandDeclare_bitwise_int_theorems__
+member command commandDeclare_bitwise_uint_theorems__
+member command commandDeclare_decidable_int_quantifiers__
+member command commandDeclare_decidable_uint_quantifiers__
+member command commandDeclare_int_theorems__
+member command commandDeclare_uint_theorems__
+member conv Lean.Parser.Tactic.Conv.allGoals
+member conv Lean.Parser.Tactic.Conv.anyGoals
+member conv Lean.Parser.Tactic.Conv.arg
+member conv Lean.Parser.Tactic.Conv.case
+member conv Lean.Parser.Tactic.Conv.case'
+member conv Lean.Parser.Tactic.Conv.cbv
+member conv Lean.Parser.Tactic.Conv.change
+member conv Lean.Parser.Tactic.Conv.clear
+member conv Lean.Parser.Tactic.Conv.congr
+member conv Lean.Parser.Tactic.Conv.convApply_
+member conv Lean.Parser.Tactic.Conv.convArgs
+member conv Lean.Parser.Tactic.Conv.convConvSeq
+member conv Lean.Parser.Tactic.Conv.convDone
+member conv Lean.Parser.Tactic.Conv.convErw__
+member conv Lean.Parser.Tactic.Conv.convIntro___
+member conv Lean.Parser.Tactic.Conv.convLeft
+member conv Lean.Parser.Tactic.Conv.convNext__=>_
+member conv Lean.Parser.Tactic.Conv.convRepeat_
+member conv Lean.Parser.Tactic.Conv.convRfl
+member conv Lean.Parser.Tactic.Conv.convRight
+member conv Lean.Parser.Tactic.Conv.convRw__
+member conv Lean.Parser.Tactic.Conv.convTrace_state
+member conv Lean.Parser.Tactic.Conv.convTry_
+member conv Lean.Parser.Tactic.Conv.conv_<;>_
+member conv Lean.Parser.Tactic.Conv.conv·_
+member conv Lean.Parser.Tactic.Conv.delta
+member conv Lean.Parser.Tactic.Conv.dsimp
+member conv Lean.Parser.Tactic.Conv.dsimpTrace
+member conv Lean.Parser.Tactic.Conv.enter
+member conv Lean.Parser.Tactic.Conv.ext
+member conv Lean.Parser.Tactic.Conv.extractLets
+member conv Lean.Parser.Tactic.Conv.failIfSuccess
+member conv Lean.Parser.Tactic.Conv.first
+member conv Lean.Parser.Tactic.Conv.focus
+member conv Lean.Parser.Tactic.Conv.fun
+member conv Lean.Parser.Tactic.Conv.letToHave
+member conv Lean.Parser.Tactic.Conv.lhs
+member conv Lean.Parser.Tactic.Conv.liftLets
+member conv Lean.Parser.Tactic.Conv.nestedConv
+member conv Lean.Parser.Tactic.Conv.nestedTactic
+member conv Lean.Parser.Tactic.Conv.nestedTacticCore
+member conv Lean.Parser.Tactic.Conv.normCast
+member conv Lean.Parser.Tactic.Conv.paren
+member conv Lean.Parser.Tactic.Conv.pattern
+member conv Lean.Parser.Tactic.Conv.reduce
+member conv Lean.Parser.Tactic.Conv.rewrite
+member conv Lean.Parser.Tactic.Conv.rhs
+member conv Lean.Parser.Tactic.Conv.simp
+member conv Lean.Parser.Tactic.Conv.simpMatch
+member conv Lean.Parser.Tactic.Conv.simpTrace
+member conv Lean.Parser.Tactic.Conv.skip
+member conv Lean.Parser.Tactic.Conv.unfold
+member conv Lean.Parser.Tactic.Conv.whnf
+member conv Lean.Parser.Tactic.Conv.withAnnotateState
+member conv Lean.Parser.Tactic.Conv.zeta
+member conv Lean.Parser.Tactic.guardExprConv
+member conv Lean.Parser.Tactic.guardHypConv
+member conv Lean.Parser.Tactic.guardTargetConv
+member conv Lean.convCalc_
+member conv conv.pseudo.antiquot
+member doElem Lean.Meta.Grind.EMatch.doElemReportEMatchIssue!__
+member doElem Lean.Meta.Grind.doElemTrace_goal[_]__
+member doElem Lean.Meta.Sym.doElemReportDbgIssue!__
+member doElem Lean.Meta.Sym.doElemReportIssue!__
+member doElem Lean.Parser.Term.InternalSyntax.doSkip
+member doElem Lean.Parser.Term.doAssert
+member doElem Lean.Parser.Term.doAssertion
+member doElem Lean.Parser.Term.doBreak
+member doElem Lean.Parser.Term.doContinue
+member doElem Lean.Parser.Term.doDbgTrace
+member doElem Lean.Parser.Term.doDebugAssert
+member doElem Lean.Parser.Term.doErased
+member doElem Lean.Parser.Term.doErasedArrow
+member doElem Lean.Parser.Term.doExpr
+member doElem Lean.Parser.Term.doFor
+member doElem Lean.Parser.Term.doHave
+member doElem Lean.Parser.Term.doIdbg
+member doElem Lean.Parser.Term.doIf
+member doElem Lean.Parser.Term.doLet
+member doElem Lean.Parser.Term.doLetArrow
+member doElem Lean.Parser.Term.doLetElse
+member doElem Lean.Parser.Term.doLetExpr
+member doElem Lean.Parser.Term.doLetMetaExpr
+member doElem Lean.Parser.Term.doLetRec
+member doElem Lean.Parser.Term.doMatch
+member doElem Lean.Parser.Term.doMatchExpr
+member doElem Lean.Parser.Term.doNested
+member doElem Lean.Parser.Term.doReassign
+member doElem Lean.Parser.Term.doReassignArrow
+member doElem Lean.Parser.Term.doRepeat
+member doElem Lean.Parser.Term.doRepeatUntil
+member doElem Lean.Parser.Term.doReturn
+member doElem Lean.Parser.Term.doTry
+member doElem Lean.Parser.Term.doUnless
+member doElem Lean.Parser.Term.doWhile
+member doElem Lean.doElemTrace[_]__
+member doElem doElem.pseudo.antiquot
+member grind Lean.Parser.Tactic.Grind.ac
+member grind Lean.Parser.Tactic.Grind.allGoals
+member grind Lean.Parser.Tactic.Grind.anyGoals
+member grind Lean.Parser.Tactic.Grind.bvCheck
+member grind Lean.Parser.Tactic.Grind.bvDecide
+member grind Lean.Parser.Tactic.Grind.bvDecidePush
+member grind Lean.Parser.Tactic.Grind.bvNormalize
+member grind Lean.Parser.Tactic.Grind.bvTrace
+member grind Lean.Parser.Tactic.Grind.case
+member grind Lean.Parser.Tactic.Grind.cases
+member grind Lean.Parser.Tactic.Grind.casesNext
+member grind Lean.Parser.Tactic.Grind.casesTrace
+member grind Lean.Parser.Tactic.Grind.done
+member grind Lean.Parser.Tactic.Grind.exposeNames
+member grind Lean.Parser.Tactic.Grind.fail
+member grind Lean.Parser.Tactic.Grind.failIfSuccess
+member grind Lean.Parser.Tactic.Grind.finish
+member grind Lean.Parser.Tactic.Grind.finishTrace
+member grind Lean.Parser.Tactic.Grind.first
+member grind Lean.Parser.Tactic.Grind.focus
+member grind Lean.Parser.Tactic.Grind.grindAdmit
+member grind Lean.Parser.Tactic.Grind.grindExact_
+member grind Lean.Parser.Tactic.Grind.grindRepeat_
+member grind Lean.Parser.Tactic.Grind.grindTry_
+member grind Lean.Parser.Tactic.Grind.grind_<;>_
+member grind Lean.Parser.Tactic.Grind.grind·_
+member grind Lean.Parser.Tactic.Grind.have
+member grind Lean.Parser.Tactic.Grind.haveSilent
+member grind Lean.Parser.Tactic.Grind.instantiate
+member grind Lean.Parser.Tactic.Grind.lia
+member grind Lean.Parser.Tactic.Grind.linarith
+member grind Lean.Parser.Tactic.Grind.mbtc
+member grind Lean.Parser.Tactic.Grind.nestedTacticCore
+member grind Lean.Parser.Tactic.Grind.next
+member grind Lean.Parser.Tactic.Grind.paren
+member grind Lean.Parser.Tactic.Grind.renameI
+member grind Lean.Parser.Tactic.Grind.ring
+member grind Lean.Parser.Tactic.Grind.setConfig
+member grind Lean.Parser.Tactic.Grind.setOption
+member grind Lean.Parser.Tactic.Grind.showAsserted
+member grind Lean.Parser.Tactic.Grind.showCases
+member grind Lean.Parser.Tactic.Grind.showEqcs
+member grind Lean.Parser.Tactic.Grind.showFalse
+member grind Lean.Parser.Tactic.Grind.showGoals
+member grind Lean.Parser.Tactic.Grind.showLocalThms
+member grind Lean.Parser.Tactic.Grind.showState
+member grind Lean.Parser.Tactic.Grind.showTerm
+member grind Lean.Parser.Tactic.Grind.showTrue
+member grind Lean.Parser.Tactic.Grind.skip
+member grind Lean.Parser.Tactic.Grind.sorry
+member grind Lean.Parser.Tactic.Grind.symApply
+member grind Lean.Parser.Tactic.Grind.symByContra
+member grind Lean.Parser.Tactic.Grind.symCbv
+member grind Lean.Parser.Tactic.Grind.symDSimp
+member grind Lean.Parser.Tactic.Grind.symInternalize
+member grind Lean.Parser.Tactic.Grind.symInternalizeAll
+member grind Lean.Parser.Tactic.Grind.symIntro
+member grind Lean.Parser.Tactic.Grind.symIntroLight
+member grind Lean.Parser.Tactic.Grind.symIntros
+member grind Lean.Parser.Tactic.Grind.symIntrosLight
+member grind Lean.Parser.Tactic.Grind.symLetToHave
+member grind Lean.Parser.Tactic.Grind.symLiftLets
+member grind Lean.Parser.Tactic.Grind.symRw
+member grind Lean.Parser.Tactic.Grind.symSimp
+member grind Lean.Parser.Tactic.Grind.use
+member grind Lean.Parser.Tactic.Grind.vcgen
+member grind Lean.Parser.Tactic.Grind.withAnnotateState
+member grind grind.pseudo.antiquot
+member grind_filter Lean.Parser.Tactic.Grind.grind_filter!_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filter(_)
+member grind_filter Lean.Parser.Tactic.Grind.grind_filterGen!=_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filterGen<=_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filterGen<_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filterGen=_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filterGen>=_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filterGen>_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filterGen≤_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filterGen≥_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filter_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filter_&&_
+member grind_filter Lean.Parser.Tactic.Grind.grind_filter_||_
+member grind_filter grind_filter.pseudo.antiquot
+member grind_mod Lean.Parser.Attr.grindBwd
+member grind_mod Lean.Parser.Attr.grindCases
+member grind_mod Lean.Parser.Attr.grindCasesEager
+member grind_mod Lean.Parser.Attr.grindDef
+member grind_mod Lean.Parser.Attr.grindEq
+member grind_mod Lean.Parser.Attr.grindEqBoth
+member grind_mod Lean.Parser.Attr.grindEqBwd
+member grind_mod Lean.Parser.Attr.grindEqRhs
+member grind_mod Lean.Parser.Attr.grindExt
+member grind_mod Lean.Parser.Attr.grindFunCC
+member grind_mod Lean.Parser.Attr.grindFwd
+member grind_mod Lean.Parser.Attr.grindGen
+member grind_mod Lean.Parser.Attr.grindHom
+member grind_mod Lean.Parser.Attr.grindHomFallback
+member grind_mod Lean.Parser.Attr.grindHomPred
+member grind_mod Lean.Parser.Attr.grindInj
+member grind_mod Lean.Parser.Attr.grindIntro
+member grind_mod Lean.Parser.Attr.grindLR
+member grind_mod Lean.Parser.Attr.grindNorm
+member grind_mod Lean.Parser.Attr.grindRL
+member grind_mod Lean.Parser.Attr.grindSym
+member grind_mod Lean.Parser.Attr.grindUnfold
+member grind_mod Lean.Parser.Attr.grindUsr
+member grind_mod grind_mod.pseudo.antiquot
+member grind_ref Lean.Parser.Tactic.Grind.grind_ref_
+member grind_ref Lean.Parser.Tactic.Grind.grind_ref__/__
+member grind_ref Lean.Parser.Tactic.Grind.grind_ref__1
+member grind_ref grind_ref.pseudo.antiquot
+member json Lean.Json.json-_
+member json Lean.Json.json-__1
+member json Lean.Json.jsonFalse
+member json Lean.Json.jsonNull
+member json Lean.Json.jsonTrue
+member json Lean.Json.json[_]
+member json Lean.Json.json_
+member json Lean.Json.json{_}
+member json json.pseudo.antiquot
+member level Lean.Parser.Level.addLit
+member level Lean.Parser.Level.hole
+member level Lean.Parser.Level.ident
+member level Lean.Parser.Level.imax
+member level Lean.Parser.Level.max
+member level Lean.Parser.Level.num
+member level Lean.Parser.Level.paren
+member level level.pseudo.antiquot
+member mcasesPat Lean.Parser.Tactic.mcasesPat#_
+member mcasesPat Lean.Parser.Tactic.mcasesPat%_
+member mcasesPat Lean.Parser.Tactic.mcasesPat(_)
+member mcasesPat Lean.Parser.Tactic.mcasesPat-
+member mcasesPat Lean.Parser.Tactic.mcasesPat_
+member mcasesPat Lean.Parser.Tactic.mcasesPat⌜_⌝
+member mcasesPat Lean.Parser.Tactic.mcasesPat□_
+member mcasesPat Lean.Parser.Tactic.mcasesPat⟨_⟩
+member mcasesPat mcasesPat.pseudo.antiquot
+member mintroPat Lean.Parser.Tactic.mintroPat_
+member mintroPat Lean.Parser.Tactic.mintroPat∀_
+member mintroPat mintroPat.pseudo.antiquot
+member mrefinePat Lean.Parser.Tactic.mrefinePat#_
+member mrefinePat Lean.Parser.Tactic.mrefinePat%_
+member mrefinePat Lean.Parser.Tactic.mrefinePat(_)
+member mrefinePat Lean.Parser.Tactic.mrefinePat?_
+member mrefinePat Lean.Parser.Tactic.mrefinePat_
+member mrefinePat Lean.Parser.Tactic.mrefinePat⌜_⌝
+member mrefinePat Lean.Parser.Tactic.mrefinePat□_
+member mrefinePat Lean.Parser.Tactic.mrefinePat⟨_⟩
+member mrefinePat mrefinePat.pseudo.antiquot
+member mrevertPat Lean.Parser.Tactic.mrevertPat_
+member mrevertPat Lean.Parser.Tactic.mrevertPat∀_
+member mrevertPat mrevertPat.pseudo.antiquot
+member prec Lean.Parser.Syntax.addPrec
+member prec Lean.Parser.Syntax.numPrec
+member prec Lean.Parser.Syntax.subPrec
+member prec prec(_)
+member prec prec.pseudo.antiquot
+member prec precArg
+member prec precLead
+member prec precMax
+member prec precMin
+member prec precMin1
+member prio Lean.Parser.Priority.numPrio
+member prio Lean.Parser.Syntax.addPrio
+member prio Lean.Parser.Syntax.subPrio
+member prio prio(_)
+member prio prio.pseudo.antiquot
+member prio prioDefault
+member prio prioHigh
+member prio prioLow
+member prio prioMid
+member rawStx rawStx.pseudo.antiquot
+member rcasesPat Lean.Parser.Tactic.rcasesPat.clear
+member rcasesPat Lean.Parser.Tactic.rcasesPat.explicit
+member rcasesPat Lean.Parser.Tactic.rcasesPat.ignore
+member rcasesPat Lean.Parser.Tactic.rcasesPat.one
+member rcasesPat Lean.Parser.Tactic.rcasesPat.paren
+member rcasesPat Lean.Parser.Tactic.rcasesPat.tuple
+member rcasesPat rcasesPat.pseudo.antiquot
+member rintroPat Lean.Parser.Tactic.rintroPat.binder
+member rintroPat Lean.Parser.Tactic.rintroPat.one
+member rintroPat rintroPat.pseudo.antiquot
+member structInstFieldDecl Lean.Parser.Term.structInstFieldDef
+member structInstFieldDecl Lean.Parser.Term.structInstFieldEqns
+member structInstFieldDecl structInstFieldDecl.pseudo.antiquot
+member stx Lean.Parser.Syntax.atom
+member stx Lean.Parser.Syntax.binary
+member stx Lean.Parser.Syntax.cat
+member stx Lean.Parser.Syntax.nonReserved
+member stx Lean.Parser.Syntax.paren
+member stx Lean.Parser.Syntax.sepBy
+member stx Lean.Parser.Syntax.sepBy1
+member stx Lean.Parser.Syntax.unary
+member stx Lean.Parser.Syntax.unicodeAtom
+member stx stx!_
+member stx stx.pseudo.antiquot
+member stx stx_*
+member stx stx_+
+member stx stx_,*
+member stx stx_,*,?
+member stx stx_,+
+member stx stx_,+,?
+member stx stx_<|>_
+member stx stx_?
+member sym_discharger Lean.Parser.Sym.Simp.dischGrind
+member sym_discharger Lean.Parser.Sym.Simp.dischNone
+member sym_discharger Lean.Parser.Sym.Simp.dischParen
+member sym_discharger Lean.Parser.Sym.Simp.dischSelf
+member sym_discharger sym_discharger.pseudo.antiquot
+member sym_dsimp_field Lean.Parser.Command.symDSimpFieldMaxSteps
+member sym_dsimp_field Lean.Parser.Command.symDSimpFieldPost
+member sym_dsimp_field Lean.Parser.Command.symDSimpFieldPre
+member sym_dsimp_field sym_dsimp_field.pseudo.antiquot
+member sym_dsimproc Lean.Parser.Sym.DSimp.andThen
+member sym_dsimproc Lean.Parser.Sym.DSimp.beta
+member sym_dsimproc Lean.Parser.Sym.DSimp.dsimprocParen
+member sym_dsimproc Lean.Parser.Sym.DSimp.ground
+member sym_dsimproc Lean.Parser.Sym.DSimp.none
+member sym_dsimproc Lean.Parser.Sym.DSimp.orElse
+member sym_dsimproc Lean.Parser.Sym.DSimp.proj
+member sym_dsimproc Lean.Parser.Sym.DSimp.reduceMatch
+member sym_dsimproc Lean.Parser.Sym.DSimp.rewriteInline
+member sym_dsimproc Lean.Parser.Sym.DSimp.zeta
+member sym_dsimproc Lean.Parser.Sym.DSimp.zetaDelta
+member sym_dsimproc sym_dsimproc.pseudo.antiquot
+member sym_simp_field Lean.Parser.Command.symSimpFieldDischarger
+member sym_simp_field Lean.Parser.Command.symSimpFieldMaxDischargeDepth
+member sym_simp_field Lean.Parser.Command.symSimpFieldMaxSteps
+member sym_simp_field Lean.Parser.Command.symSimpFieldPost
+member sym_simp_field Lean.Parser.Command.symSimpFieldPre
+member sym_simp_field sym_simp_field.pseudo.antiquot
+member sym_simproc Lean.Parser.Sym.Simp.andThen
+member sym_simproc Lean.Parser.Sym.Simp.arith
+member sym_simproc Lean.Parser.Sym.Simp.arrowTelescope
+member sym_simproc Lean.Parser.Sym.Simp.control
+member sym_simproc Lean.Parser.Sym.Simp.ground
+member sym_simproc Lean.Parser.Sym.Simp.none
+member sym_simproc Lean.Parser.Sym.Simp.orElse
+member sym_simproc Lean.Parser.Sym.Simp.rewriteInline
+member sym_simproc Lean.Parser.Sym.Simp.rewriteSet
+member sym_simproc Lean.Parser.Sym.Simp.self
+member sym_simproc Lean.Parser.Sym.Simp.simprocParen
+member sym_simproc Lean.Parser.Sym.Simp.telescope
+member sym_simproc sym_simproc.pseudo.antiquot
+member tactic Array.tacticArray_get_dec
+member tactic Array.tacticArray_mem_dec
+member tactic DerivingHelpers.tacticDeriving_ReflEq_tactic
+member tactic Lean.Compiler.LCNF.tacticPurity_tac
+member tactic Lean.Elab.Tactic.Ext.applyExtTheorem
+member tactic Lean.Elab.Tactic.Ext.ext
+member tactic Lean.Elab.Tactic.Ext.tacticExt1___
+member tactic Lean.Order.monotonicity
+member tactic Lean.Parser.Tactic.Conv.conv
+member tactic Lean.Parser.Tactic.Conv.convTactic
+member tactic Lean.Parser.Tactic.acNf0
+member tactic Lean.Parser.Tactic.acRfl
+member tactic Lean.Parser.Tactic.allGoals
+member tactic Lean.Parser.Tactic.anyGoals
+member tactic Lean.Parser.Tactic.apply
+member tactic Lean.Parser.Tactic.apply?
+member tactic Lean.Parser.Tactic.applyAssumption
+member tactic Lean.Parser.Tactic.applyRfl
+member tactic Lean.Parser.Tactic.applyRules
+member tactic Lean.Parser.Tactic.as_aux_lemma
+member tactic Lean.Parser.Tactic.assumption
+member tactic Lean.Parser.Tactic.attemptAll
+member tactic Lean.Parser.Tactic.attemptAllPar
+member tactic Lean.Parser.Tactic.bvCheck
+member tactic Lean.Parser.Tactic.bvDecide
+member tactic Lean.Parser.Tactic.bvNormalize
+member tactic Lean.Parser.Tactic.bvTrace
+member tactic Lean.Parser.Tactic.case
+member tactic Lean.Parser.Tactic.case'
+member tactic Lean.Parser.Tactic.cases
+member tactic Lean.Parser.Tactic.cbv
+member tactic Lean.Parser.Tactic.change
+member tactic Lean.Parser.Tactic.classical
+member tactic Lean.Parser.Tactic.clear
+member tactic Lean.Parser.Tactic.clearValue
+member tactic Lean.Parser.Tactic.congr
+member tactic Lean.Parser.Tactic.constructor
+member tactic Lean.Parser.Tactic.constructorBang
+member tactic Lean.Parser.Tactic.contradiction
+member tactic Lean.Parser.Tactic.cutsat
+member tactic Lean.Parser.Tactic.dbgTrace
+member tactic Lean.Parser.Tactic.decide
+member tactic Lean.Parser.Tactic.decide_cbv
+member tactic Lean.Parser.Tactic.delta
+member tactic Lean.Parser.Tactic.done
+member tactic Lean.Parser.Tactic.dsimp
+member tactic Lean.Parser.Tactic.dsimpAutoUnfold
+member tactic Lean.Parser.Tactic.dsimpTrace
+member tactic Lean.Parser.Tactic.eqRefl
+member tactic Lean.Parser.Tactic.exact
+member tactic Lean.Parser.Tactic.exact?
+member tactic Lean.Parser.Tactic.exposeNames
+member tactic Lean.Parser.Tactic.extractLets
+member tactic Lean.Parser.Tactic.fail
+member tactic Lean.Parser.Tactic.failIfSuccess
+member tactic Lean.Parser.Tactic.falseOrByContra
+member tactic Lean.Parser.Tactic.first
+member tactic Lean.Parser.Tactic.firstPar
+member tactic Lean.Parser.Tactic.focus
+member tactic Lean.Parser.Tactic.funCases
+member tactic Lean.Parser.Tactic.funInduction
+member tactic Lean.Parser.Tactic.generalize
+member tactic Lean.Parser.Tactic.grind
+member tactic Lean.Parser.Tactic.grindNorm
+member tactic Lean.Parser.Tactic.grindTrace
+member tactic Lean.Parser.Tactic.grind_linarith
+member tactic Lean.Parser.Tactic.grind_order
+member tactic Lean.Parser.Tactic.grobner
+member tactic Lean.Parser.Tactic.guardExpr
+member tactic Lean.Parser.Tactic.guardHyp
+member tactic Lean.Parser.Tactic.guardTarget
+member tactic Lean.Parser.Tactic.impossible
+member tactic Lean.Parser.Tactic.induction
+member tactic Lean.Parser.Tactic.injection
+member tactic Lean.Parser.Tactic.injections
+member tactic Lean.Parser.Tactic.intro
+member tactic Lean.Parser.Tactic.introMatch
+member tactic Lean.Parser.Tactic.intros
+member tactic Lean.Parser.Tactic.left
+member tactic Lean.Parser.Tactic.letToHave
+member tactic Lean.Parser.Tactic.letrec
+member tactic Lean.Parser.Tactic.lia
+member tactic Lean.Parser.Tactic.liftLets
+member tactic Lean.Parser.Tactic.massumption
+member tactic Lean.Parser.Tactic.massumptionMacro
+member tactic Lean.Parser.Tactic.match
+member tactic Lean.Parser.Tactic.mcases
+member tactic Lean.Parser.Tactic.mcasesError
+member tactic Lean.Parser.Tactic.mcasesMacro
+member tactic Lean.Parser.Tactic.mclear
+member tactic Lean.Parser.Tactic.mclearError
+member tactic Lean.Parser.Tactic.mclearMacro
+member tactic Lean.Parser.Tactic.mconstructor
+member tactic Lean.Parser.Tactic.mconstructorMacro
+member tactic Lean.Parser.Tactic.mdup
+member tactic Lean.Parser.Tactic.mexact
+member tactic Lean.Parser.Tactic.mexactError
+member tactic Lean.Parser.Tactic.mexactMacro
+member tactic Lean.Parser.Tactic.mexfalso
+member tactic Lean.Parser.Tactic.mexfalsoMacro
+member tactic Lean.Parser.Tactic.mexists
+member tactic Lean.Parser.Tactic.mexistsError
+member tactic Lean.Parser.Tactic.mexistsMacro
+member tactic Lean.Parser.Tactic.mframe
+member tactic Lean.Parser.Tactic.mframeMacro
+member tactic Lean.Parser.Tactic.mhave
+member tactic Lean.Parser.Tactic.mhaveError
+member tactic Lean.Parser.Tactic.mhaveMacro
+member tactic Lean.Parser.Tactic.mintro
+member tactic Lean.Parser.Tactic.mintroError
+member tactic Lean.Parser.Tactic.mintroMacro
+member tactic Lean.Parser.Tactic.mleave
+member tactic Lean.Parser.Tactic.mleaveMacro
+member tactic Lean.Parser.Tactic.mleft
+member tactic Lean.Parser.Tactic.mleftMacro
+member tactic Lean.Parser.Tactic.mpure
+member tactic Lean.Parser.Tactic.mpureError
+member tactic Lean.Parser.Tactic.mpureIntro
+member tactic Lean.Parser.Tactic.mpureIntroMacro
+member tactic Lean.Parser.Tactic.mpureMacro
+member tactic Lean.Parser.Tactic.mrefine
+member tactic Lean.Parser.Tactic.mrefineError
+member tactic Lean.Parser.Tactic.mrefineMacro
+member tactic Lean.Parser.Tactic.mrenameI
+member tactic Lean.Parser.Tactic.mrenameIError
+member tactic Lean.Parser.Tactic.mrenameIMacro
+member tactic Lean.Parser.Tactic.mreplace
+member tactic Lean.Parser.Tactic.mreplaceError
+member tactic Lean.Parser.Tactic.mreplaceMacro
+member tactic Lean.Parser.Tactic.mrevert
+member tactic Lean.Parser.Tactic.mrevertError
+member tactic Lean.Parser.Tactic.mrevertMacro
+member tactic Lean.Parser.Tactic.mright
+member tactic Lean.Parser.Tactic.mrightMacro
+member tactic Lean.Parser.Tactic.mspec
+member tactic Lean.Parser.Tactic.mspecMacro
+member tactic Lean.Parser.Tactic.mspecNoBind
+member tactic Lean.Parser.Tactic.mspecNoSimp
+member tactic Lean.Parser.Tactic.mspecialize
+member tactic Lean.Parser.Tactic.mspecializeError
+member tactic Lean.Parser.Tactic.mspecializeMacro
+member tactic Lean.Parser.Tactic.mspecializePure
+member tactic Lean.Parser.Tactic.mspecializePureError
+member tactic Lean.Parser.Tactic.mspecializePureMacro
+member tactic Lean.Parser.Tactic.mstart
+member tactic Lean.Parser.Tactic.mstartMacro
+member tactic Lean.Parser.Tactic.mstop
+member tactic Lean.Parser.Tactic.mstopMacro
+member tactic Lean.Parser.Tactic.mvcgen
+member tactic Lean.Parser.Tactic.mvcgenHint
+member tactic Lean.Parser.Tactic.mvcgenMacro
+member tactic Lean.Parser.Tactic.nativeDecide
+member tactic Lean.Parser.Tactic.nestedTactic
+member tactic Lean.Parser.Tactic.normCast0
+member tactic Lean.Parser.Tactic.obtain
+member tactic Lean.Parser.Tactic.omega
+member tactic Lean.Parser.Tactic.open
+member tactic Lean.Parser.Tactic.paren
+member tactic Lean.Parser.Tactic.pushCast
+member tactic Lean.Parser.Tactic.rcases
+member tactic Lean.Parser.Tactic.refine
+member tactic Lean.Parser.Tactic.refine'
+member tactic Lean.Parser.Tactic.rename
+member tactic Lean.Parser.Tactic.renameI
+member tactic Lean.Parser.Tactic.repeat'
+member tactic Lean.Parser.Tactic.repeat1'
+member tactic Lean.Parser.Tactic.replace
+member tactic Lean.Parser.Tactic.revert
+member tactic Lean.Parser.Tactic.rewriteSeq
+member tactic Lean.Parser.Tactic.rewrites?
+member tactic Lean.Parser.Tactic.right
+member tactic Lean.Parser.Tactic.rintro
+member tactic Lean.Parser.Tactic.rotateLeft
+member tactic Lean.Parser.Tactic.rotateRight
+member tactic Lean.Parser.Tactic.runTac
+member tactic Lean.Parser.Tactic.rwSeq
+member tactic Lean.Parser.Tactic.rwa
+member tactic Lean.Parser.Tactic.rwaAt
+member tactic Lean.Parser.Tactic.rwaAtLegacyLocation
+member tactic Lean.Parser.Tactic.set_option
+member tactic Lean.Parser.Tactic.show
+member tactic Lean.Parser.Tactic.showTerm
+member tactic Lean.Parser.Tactic.simp
+member tactic Lean.Parser.Tactic.simpAll
+member tactic Lean.Parser.Tactic.simpAllArith
+member tactic Lean.Parser.Tactic.simpAllArithBang
+member tactic Lean.Parser.Tactic.simpAllAutoUnfold
+member tactic Lean.Parser.Tactic.simpAllTrace
+member tactic Lean.Parser.Tactic.simpArith
+member tactic Lean.Parser.Tactic.simpArithBang
+member tactic Lean.Parser.Tactic.simpAutoUnfold
+member tactic Lean.Parser.Tactic.simpTrace
+member tactic Lean.Parser.Tactic.simpa
+member tactic Lean.Parser.Tactic.simpaUsingBang
+member tactic Lean.Parser.Tactic.skip
+member tactic Lean.Parser.Tactic.sleep
+member tactic Lean.Parser.Tactic.solveByElim
+member tactic Lean.Parser.Tactic.specialize
+member tactic Lean.Parser.Tactic.split
+member tactic Lean.Parser.Tactic.subst
+member tactic Lean.Parser.Tactic.substEqs
+member tactic Lean.Parser.Tactic.substVars
+member tactic Lean.Parser.Tactic.suggestions
+member tactic Lean.Parser.Tactic.sym
+member tactic Lean.Parser.Tactic.symm
+member tactic Lean.Parser.Tactic.symmSaturate
+member tactic Lean.Parser.Tactic.tacDepIfThenElse
+member tactic Lean.Parser.Tactic.tacIfThenElse
+member tactic Lean.Parser.Tactic.tacticAc_nf_
+member tactic Lean.Parser.Tactic.tacticAdmit
+member tactic Lean.Parser.Tactic.tacticAnd_intros
+member tactic Lean.Parser.Tactic.tacticApply_mod_cast_
+member tactic Lean.Parser.Tactic.tacticAssumption_mod_cast_
+member tactic Lean.Parser.Tactic.tacticBv_omega
+member tactic Lean.Parser.Tactic.tacticDsimp?!_
+member tactic Lean.Parser.Tactic.tacticErw___
+member tactic Lean.Parser.Tactic.tacticExact_mod_cast_
+member tactic Lean.Parser.Tactic.tacticExfalso
+member tactic Lean.Parser.Tactic.tacticExists_,,
+member tactic Lean.Parser.Tactic.tacticHave'
+member tactic Lean.Parser.Tactic.tacticHaveI__
+member tactic Lean.Parser.Tactic.tacticHave__
+member tactic Lean.Parser.Tactic.tacticInfer_instance
+member tactic Lean.Parser.Tactic.tacticIterate____
+member tactic Lean.Parser.Tactic.tacticLet'__
+member tactic Lean.Parser.Tactic.tacticLetI__
+member tactic Lean.Parser.Tactic.tacticLet__
+member tactic Lean.Parser.Tactic.tacticMvcgen_trivial
+member tactic Lean.Parser.Tactic.tacticMvcgen_trivial_extensible
+member tactic Lean.Parser.Tactic.tacticNext_=>_
+member tactic Lean.Parser.Tactic.tacticNofun
+member tactic Lean.Parser.Tactic.tacticNomatch_,,
+member tactic Lean.Parser.Tactic.tacticNorm_cast__
+member tactic Lean.Parser.Tactic.tacticRefine_lift'_
+member tactic Lean.Parser.Tactic.tacticRefine_lift_
+member tactic Lean.Parser.Tactic.tacticRepeat_
+member tactic Lean.Parser.Tactic.tacticRfl
+member tactic Lean.Parser.Tactic.tacticRfl'
+member tactic Lean.Parser.Tactic.tacticRw_mod_cast___
+member tactic Lean.Parser.Tactic.tacticSimp?!_
+member tactic Lean.Parser.Tactic.tacticSimp_all?!_
+member tactic Lean.Parser.Tactic.tacticSimpa!_
+member tactic Lean.Parser.Tactic.tacticSimpa!__1
+member tactic Lean.Parser.Tactic.tacticSimpa?!_
+member tactic Lean.Parser.Tactic.tacticSimpa?!__1
+member tactic Lean.Parser.Tactic.tacticSimpa?_
+member tactic Lean.Parser.Tactic.tacticSimpa?__1
+member tactic Lean.Parser.Tactic.tacticSorry
+member tactic Lean.Parser.Tactic.tacticStop_
+member tactic Lean.Parser.Tactic.tacticSuffices_
+member tactic Lean.Parser.Tactic.tacticTrivial
+member tactic Lean.Parser.Tactic.tacticTry_
+member tactic Lean.Parser.Tactic.tacticUnhygienic_
+member tactic Lean.Parser.Tactic.tactic_<;>_
+member tactic Lean.Parser.Tactic.traceMessage
+member tactic Lean.Parser.Tactic.traceState
+member tactic Lean.Parser.Tactic.tryResult
+member tactic Lean.Parser.Tactic.tryTrace
+member tactic Lean.Parser.Tactic.tryTraceWith
+member tactic Lean.Parser.Tactic.unfold
+member tactic Lean.Parser.Tactic.unknown
+member tactic Lean.Parser.Tactic.vcgen
+member tactic Lean.Parser.Tactic.vcgenMacro
+member tactic Lean.Parser.Tactic.withAnnotateState
+member tactic Lean.Parser.Tactic.withImplicit
+member tactic Lean.Parser.Tactic.withReducible
+member tactic Lean.Parser.Tactic.withReducibleAndInstances
+member tactic Lean.Parser.Tactic.withUnfoldingAll
+member tactic Lean.Parser.Tactic.withUnfoldingNone
+member tactic Lean.Server.Test.Cancel.tacticBlock_until_cancelled_
+member tactic Lean.Server.Test.Cancel.tacticUnblock
+member tactic Lean.Server.Test.Cancel.tacticWait_for_cancel_once
+member tactic Lean.Server.Test.Cancel.tacticWait_for_cancel_once_async
+member tactic Lean.Server.Test.Cancel.tacticWait_for_main_cancel_once_async
+member tactic Lean.Server.Test.Cancel.tacticWait_for_sync_
+member tactic Lean.Server.Test.Cancel.tacticWait_for_test_task_
+member tactic Lean.Server.Test.Cancel.tacticWait_for_unblock
+member tactic Lean.Server.Test.Cancel.tacticWait_for_unblock_async
+member tactic Lean.calcTactic
+member tactic Lean.cdot
+member tactic Lean.solveTactic
+member tactic List.tacticSizeOf_list_dec
+member tactic Std.DHashMap.Internal.Raw.tacticSimp_to_rawUsing_
+member tactic Std.DHashMap.Internal.Raw₀.tacticEmpty
+member tactic Std.DHashMap.Internal.Raw₀.tacticSimp_to_model[_]Using_
+member tactic Std.DHashMap.Internal.Raw₀.tacticWf_trivial
+member tactic Std.DTreeMap.Internal.Impl.tacticEmpty
+member tactic Std.DTreeMap.Internal.Impl.tacticSimp_to_model[_]Using_
+member tactic Std.DTreeMap.Internal.Impl.tacticTree_tac
+member tactic Std.DTreeMap.Internal.Impl.tacticWf_trivial
+member tactic String.Internal.tacticOrder
+member tactic canoleanCongrBang
+member tactic tactic.pseudo.antiquot
+member tactic tacticBy_cases_:_
+member tactic tacticClean_wf
+member tactic tacticDecreasing_tactic
+member tactic tacticDecreasing_trivial
+member tactic tacticDecreasing_trivial_pre_omega
+member tactic tacticDecreasing_with_
+member tactic tacticDeriving_LawfulEq_tactic
+member tactic tacticDeriving_LawfulEq_tactic_step
+member tactic tacticFunext___
+member tactic tacticGet_elem_tactic
+member tactic tacticGet_elem_tactic_extensible
+member tactic tacticGet_elem_tactic_trivial
+member tactic tacticSimp_wf
+member tactic tactic∎
+member term Array.term__[:_]
+member term Array.term__[_:]
+member term Array.term__[_:_]
+member term Array.term_~_
+member term BitVec.term__#'__
+member term BitVec.term__#__
+member term Bool.term_^^_
+member term Int.term-[_+1]
+member term Lake.DSL.dirConst
+member term Lake.DSL.evalVer
+member term Lake.DSL.getConfig
+member term Lake.DSL.moduleTargetKeyLit
+member term Lake.DSL.nameConst
+member term Lake.DSL.packageTargetKeyLit
+member term Lake.DSL.runIO
+member term Lake.DSL.verLit
+member term Lake.term_=~_
+member term Lake.term__.*
+member term Lake.term__.+
+member term Lean.Compiler.term◾
+member term Lean.Html.Syntax.html%
+member term Lean.Json.json.quot
+member term Lean.Json.termJson%_
+member term Lean.Order.term_⇨_
+member term Lean.Order.term_⊑_
+member term Lean.Order.term_⊓_
+member term Lean.Order.term_⊔_
+member term Lean.Order.term⊤
+member term Lean.Order.term⊥
+member term Lean.Order.term⌜_⌝
+member term Lean.Order.term⨅_,_
+member term Lean.Order.term⨆_,_
+member term Lean.Parser.Attr.grind_mod.quot
+member term Lean.Parser.Command.quot
+member term Lean.Parser.Command.sym_dsimp_field.quot
+member term Lean.Parser.Command.sym_simp_field.quot
+member term Lean.Parser.Sym.DSimp.sym_dsimproc.quot
+member term Lean.Parser.Sym.Simp.sym_discharger.quot
+member term Lean.Parser.Sym.Simp.sym_simproc.quot
+member term Lean.Parser.Syntax.exact?
+member term Lean.Parser.Tactic.Conv.conv.quot
+member term Lean.Parser.Tactic.Grind.grind.quot
+member term Lean.Parser.Tactic.Grind.grind_filter.quot
+member term Lean.Parser.Tactic.Grind.grind_ref.quot
+member term Lean.Parser.Tactic.by?
+member term Lean.Parser.Tactic.mcasesPat.quot
+member term Lean.Parser.Tactic.mintroPat.quot
+member term Lean.Parser.Tactic.mrefinePat.quot
+member term Lean.Parser.Tactic.mrevertPat.quot
+member term Lean.Parser.Tactic.quot
+member term Lean.Parser.Tactic.quotSeq
+member term Lean.Parser.Tactic.rcasesPat.quot
+member term Lean.Parser.Tactic.rintroPat.quot
+member term Lean.Parser.Tactic.showTermElab
+member term Lean.Parser.Tactic.vcgenDischarge.quot
+member term Lean.Parser.Term.anonymousCtor
+member term Lean.Parser.Term.app
+member term Lean.Parser.Term.arrow
+member term Lean.Parser.Term.assert
+member term Lean.Parser.Term.binop
+member term Lean.Parser.Term.binop_lazy
+member term Lean.Parser.Term.binrel
+member term Lean.Parser.Term.binrel_no_prop
+member term Lean.Parser.Term.borrowed
+member term Lean.Parser.Term.byTactic
+member term Lean.Parser.Term.cdot
+member term Lean.Parser.Term.char
+member term Lean.Parser.Term.clear
+member term Lean.Parser.Term.completion
+member term Lean.Parser.Term.contractEPosts
+member term Lean.Parser.Term.dbgTrace
+member term Lean.Parser.Term.debugAssert
+member term Lean.Parser.Term.declName
+member term Lean.Parser.Term.defaultOrOfNonempty
+member term Lean.Parser.Term.depArrow
+member term Lean.Parser.Term.do
+member term Lean.Parser.Term.doForward
+member term Lean.Parser.Term.dotIdent
+member term Lean.Parser.Term.doubleQuotedName
+member term Lean.Parser.Term.dynamicQuot
+member term Lean.Parser.Term.elabToSyntax
+member term Lean.Parser.Term.ensureExpectedType
+member term Lean.Parser.Term.ensureTypeOf
+member term Lean.Parser.Term.explicit
+member term Lean.Parser.Term.explicitUniv
+member term Lean.Parser.Term.forInMacro
+member term Lean.Parser.Term.forInMacro'
+member term Lean.Parser.Term.forall
+member term Lean.Parser.Term.fun
+member term Lean.Parser.Term.have
+member term Lean.Parser.Term.haveI
+member term Lean.Parser.Term.hole
+member term Lean.Parser.Term.idbg
+member term Lean.Parser.Term.ident
+member term Lean.Parser.Term.inaccessible
+member term Lean.Parser.Term.inferInstanceAs
+member term Lean.Parser.Term.leading_parser
+member term Lean.Parser.Term.leftact
+member term Lean.Parser.Term.let
+member term Lean.Parser.Term.letExpr
+member term Lean.Parser.Term.letI
+member term Lean.Parser.Term.letMVar
+member term Lean.Parser.Term.let_delayed
+member term Lean.Parser.Term.let_fun
+member term Lean.Parser.Term.let_tmp
+member term Lean.Parser.Term.letrec
+member term Lean.Parser.Term.logNamedErrorAtMacro
+member term Lean.Parser.Term.logNamedErrorMacro
+member term Lean.Parser.Term.logNamedWarningAtMacro
+member term Lean.Parser.Term.logNamedWarningMacro
+member term Lean.Parser.Term.match
+member term Lean.Parser.Term.matchExpr
+member term Lean.Parser.Term.namedPattern
+member term Lean.Parser.Term.nestedAction
+member term Lean.Parser.Term.noErrorIfUnused
+member term Lean.Parser.Term.noImplicitLambda
+member term Lean.Parser.Term.nofun
+member term Lean.Parser.Term.noindex
+member term Lean.Parser.Term.nomatch
+member term Lean.Parser.Term.num
+member term Lean.Parser.Term.omission
+member term Lean.Parser.Term.open
+member term Lean.Parser.Term.panic
+member term Lean.Parser.Term.paren
+member term Lean.Parser.Term.pipeCompletion
+member term Lean.Parser.Term.pipeProj
+member term Lean.Parser.Term.precheckedQuot
+member term Lean.Parser.Term.privateDecl
+member term Lean.Parser.Term.proj
+member term Lean.Parser.Term.prop
+member term Lean.Parser.Term.quot
+member term Lean.Parser.Term.quotedName
+member term Lean.Parser.Term.rightact
+member term Lean.Parser.Term.scientific
+member term Lean.Parser.Term.set_option
+member term Lean.Parser.Term.show
+member term Lean.Parser.Term.showTermElabImpl
+member term Lean.Parser.Term.sorry
+member term Lean.Parser.Term.sort
+member term Lean.Parser.Term.stateRefT
+member term Lean.Parser.Term.str
+member term Lean.Parser.Term.structInst
+member term Lean.Parser.Term.structInstDefault
+member term Lean.Parser.Term.subst
+member term Lean.Parser.Term.suffices
+member term Lean.Parser.Term.syntheticHole
+member term Lean.Parser.Term.termFor
+member term Lean.Parser.Term.termReturn
+member term Lean.Parser.Term.termTry
+member term Lean.Parser.Term.termUnless
+member term Lean.Parser.Term.throwNamedErrorAtMacro
+member term Lean.Parser.Term.throwNamedErrorMacro
+member term Lean.Parser.Term.trailing_parser
+member term Lean.Parser.Term.tuple
+member term Lean.Parser.Term.type
+member term Lean.Parser.Term.typeAscription
+member term Lean.Parser.Term.typeOf
+member term Lean.Parser.Term.unop
+member term Lean.Parser.Term.unreachable
+member term Lean.Parser.Term.unsafe
+member term Lean.Parser.Term.valueOf
+member term Lean.Parser.Term.waitForExpectedType
+member term Lean.Parser.Term.waitIfContainsMVar
+member term Lean.Parser.Term.waitIfTypeContainsMVar
+member term Lean.Parser.Term.waitIfTypeMVar
+member term Lean.Parser.Term.withDeclName
+member term Lean.binderPred.quot
+member term Lean.byElab
+member term Lean.calc
+member term Lean.includeStr
+member term Lean.modCast
+member term Lean.rawStx.quot
+member term Lean.termEval_prec_
+member term Lean.termEval_prio_
+member term Lean.termM!_
+member term Lean.termMacro.trace[_]_
+member term Lean.termRegister_parser_alias(Kind:=_)______
+member term Lean.termSatisfies_binder_pred%__
+member term Lean.termThrowErrorAt____
+member term Lean.termThrowError__
+member term Lean.term_Matches_|
+member term Lean.term∀__,_
+member term Lean.term∃__,_
+member term Lean.withAnnotateTerm
+member term List.term_<+:_
+member term List.term_<+_
+member term List.term_<:+:_
+member term List.term_<:+_
+member term List.term_~_
+member term Rat.term_/._
+member term Std.DHashMap.Raw.term_~m_
+member term Std.DHashMap.term_~m_
+member term Std.DTreeMap.Internal.Impl.term_~m_
+member term Std.DTreeMap.Internal.Impl.term✓
+member term Std.DTreeMap.Raw.term_~m_
+member term Std.DTreeMap.term_~m_
+member term Std.Do.termPost⟨_,,⟩
+member term Std.Do.termSpred(_)
+member term Std.Do.termTerm(_)
+member term Std.Do.termWp⟦_:_⟧
+member term Std.Do.term_→ₑ_
+member term Std.Do.term_→ₚ_
+member term Std.Do.term_⇓?_=>_
+member term Std.Do.term_⇓_=>_
+member term Std.Do.term_∧ₑ_
+member term Std.Do.term_∧ₚ_
+member term Std.Do.term_⊢ₑ_
+member term Std.Do.term_⊢ₚ_
+member term Std.Do.term_⊢ₛ_
+member term Std.Do.term_⊣⊢ₛ_
+member term Std.Do.term⊢ₛ_
+member term Std.Do.term⌜_⌝
+member term Std.Do.triple
+member term Std.HashMap.Raw.term_~m_
+member term Std.HashMap.term_~m_
+member term Std.HashSet.Raw.term_~m_
+member term Std.HashSet.term_~m_
+member term Std.Legacy.Range.term[:_:_]
+member term Std.Legacy.Range.term[:_]
+member term Std.Legacy.Range.term[_:_:_]
+member term Std.Legacy.Range.term[_:_]
+member term Std.Sat.AIG.term⟦_,_,_⟧
+member term Std.Sat.AIG.term⟦_,_⟧
+member term Std.Time.termDate(_)
+member term Std.Time.termDatespec(_)
+member term Std.Time.termDatespec(_,_)
+member term Std.Time.termDatetime(_)
+member term Std.Time.termOffset(_)
+member term Std.Time.termTime(_)
+member term Std.Time.termTimezone(_)
+member term Std.Time.termZoned(_)
+member term Std.Time.termZoned(_,_)
+member term Std.TreeMap.Raw.term_~m_
+member term Std.TreeMap.term_~m_
+member term Std.TreeSet.Raw.term_~m_
+member term Std.TreeSet.term_~m_
+member term Std.WP.termEStack⟨_⟩
+member term Std.WP.termEstack⟨_⟩
+member term Std.WP.tripleExceptPost
+member term Std.WP.tripleNotation
+member term Std.term*...*
+member term Std.term*...<_
+member term Std.term*...=_
+member term Std.term*..._
+member term Std.termF!_
+member term Std.term_...*
+member term Std.term_...<_
+member term Std.term_...=_
+member term Std.term_..._
+member term Std.term_<...*
+member term Std.term_<...<_
+member term Std.term_<...=_
+member term Std.term_<..._
+member term Vector.term#v[_,]
+member term Vector.term_~_
+member term boolIfThenElse
+member term canoleanCoeFunction
+member term canoleanEquiv
+member term canoleanTop
+member term coeFunNotation
+member term coeNotation
+member term coeSortNotation
+member term rawNatLit
+member term term!_
+member term term#[_,]
+member term term%[_|_]
+member term term-_
+member term term.pseudo.antiquot
+member term termDepIfThenElse
+member term termExists_,_
+member term termIfLet
+member term termIfThenElse
+member term termMax_prec
+member term termPrintln!__
+member term termS!_
+member term termWithout_expected_type_
+member term term[_]
+member term term_!=_
+member term term_$__
+member term term_%_
+member term term_&&&_
+member term term_&&_
+member term term_*>_
+member term term_*_
+member term term_++_
+member term term_+_
+member term term_-_
+member term term_/_
+member term term_::_
+member term term_<$>_
+member term term_<&&>_
+member term term_<&>_
+member term term_<*>_
+member term term_<*_
+member term term_<->_
+member term term_<<<_
+member term term_<=<_
+member term term_<=_
+member term term_<_
+member term term_<|>_
+member term term_<|_
+member term term_<||>_
+member term term_=<<_
+member term term_==_
+member term term_=_
+member term term_>=>_
+member term term_>=_
+member term term_>>=_
+member term term_>>>_
+member term term_>>_
+member term term_>_
+member term term_\_
+member term term_^^^_
+member term term_^_
+member term term__[_]
+member term term__[_]'_
+member term term__[_]_!
+member term term__[_]_?
+member term term_|>_
+member term term_||_
+member term term_|||_
+member term term_×'_
+member term term_×'__1
+member term term_×_
+member term term_×__1
+member term term_•_
+member term term_⁻¹
+member term term_↔_
+member term term_∈_
+member term term_∉_
+member term term_∘_
+member term term_∣_
+member term term_∧_
+member term term_∨_
+member term term_∩_
+member term term_∪_
+member term term_≈_
+member term term_≍_
+member term term_≠_
+member term term_≤_
+member term term_≥_
+member term term_⊂_
+member term term_⊃_
+member term term_⊆_
+member term term_⊇_
+member term term_⊕'_
+member term term_⊕_
+member term term{_:_//_}
+member term term{_}
+member term term{}
+member term term~~~_
+member term term¬_
+member term termΣ'_,_
+member term termΣ_,_
+member term term‹_›
+member term term∃_,_
+member term term∅
+member term term∎
+member vcgenDischarge Lean.Parser.Tactic.vcgenDischargeGrind
+member vcgenDischarge Lean.Parser.Tactic.vcgenDischargeTactic
+member vcgenDischarge vcgenDischarge.pseudo.antiquot

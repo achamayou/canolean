@@ -1,0 +1,8 @@
+/target/
+/.lake/
+*.olean
+*.olean.*
+*.ilean
+/proofs/build/
+/docs/_site/
+/docs/Gemfile.lock

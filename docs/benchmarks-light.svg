@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 398" width="800" height="398" role="img" aria-label="Canolean concurrent performance benchmarks across corpora and against leanfmt">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+  .title { font-size: 14px; font-weight: 600; fill: #1f2328; }
+  .subtitle { font-size: 11px; fill: #59636e; }
+  .colhdr { font-size: 11px; font-weight: 600; fill: #1f2328; }
+  .section { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; fill: #59636e; }
+  .label { font-size: 12px; fill: #1f2328; }
+  .label-bold { font-size: 12px; font-weight: 600; fill: #1f2328; }
+  .meta { font-size: 10.5px; fill: #59636e; }
+  .val { font-size: 11.5px; font-weight: 600; fill: #1f2328; }
+  .val-muted { font-size: 11.5px; fill: #59636e; }
+  .tick { font-size: 10px; fill: #6e7781; }
+  .note { font-size: 10.5px; fill: #59636e; }
+</style>
+<rect width="800" height="398" fill="#ffffff"/>
+<text x="16" y="26" class="title">Concurrent check performance (8 cores, lower is faster)</text>
+<text x="16" y="43" class="subtitle">Median of 3 runs · Lean 4.36.0 · Intel Core i7-1265U (WSL, taskset -c 0-7)</text>
+<rect x="626" y="17" width="9" height="9" rx="1.5" fill="#2b5c8f"/>
+<text x="640" y="25" class="subtitle">canolean</text>
+<rect x="702" y="17" width="9" height="9" rx="1.5" fill="#9aa4ae"/>
+<text x="716" y="25" class="subtitle">leanfmt</text>
+<line x1="16" y1="54" x2="784" y2="54" stroke="#d0d7de" stroke-width="0.75"/>
+<text x="16" y="72" class="colhdr">Corpus / tool</text>
+<text x="204" y="72" class="colhdr">Total concurrent (s)</text>
+<text x="476" y="72" class="colhdr">Amortized time per file (ms)</text>
+<line x1="16" y1="80" x2="784" y2="80" stroke="#d0d7de" stroke-width="0.75"/>
+<text x="16" y="99" class="section">CCF DEFAULT CHECK (154 FILES)</text>
+<text x="16" y="121.5" class="label-bold">canolean</text>
+<text x="186" y="121.5" text-anchor="end" class="meta">154 files</text>
+<rect x="204" y="110" width="13.46" height="15" rx="1.5" fill="#2b5c8f"/>
+<text x="224.46" y="121.5" class="val">4.12 s</text>
+<rect x="476" y="110" width="16.55" height="15" rx="1.5" fill="#2b5c8f"/>
+<text x="499.55" y="121.5" class="val">26.7 ms</text>
+<text x="16" y="147.5" class="label">leanfmt v0.4.5</text>
+<text x="186" y="147.5" text-anchor="end" class="meta">154 files</text>
+<rect x="204" y="136" width="151.08" height="15" rx="1.5" fill="#9aa4ae"/>
+<line x1="236.67" y1="136" x2="236.67" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="269.33" y1="136" x2="269.33" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="302.00" y1="136" x2="302.00" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="334.67" y1="136" x2="334.67" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<text x="362.08" y="147.5" class="val-muted">46.25 s</text>
+<rect x="476" y="136" width="186.19" height="15" rx="1.5" fill="#9aa4ae"/>
+<line x1="507.00" y1="136" x2="507.00" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="538.00" y1="136" x2="538.00" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="569.00" y1="136" x2="569.00" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="600.00" y1="136" x2="600.00" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="631.00" y1="136" x2="631.00" y2="151" stroke="#ffffff" stroke-width="1.4"/>
+<text x="669.19" y="147.5" class="val-muted">300.3 ms (11.2×)</text>
+<line x1="16" y1="165" x2="784" y2="165" stroke="#d0d7de" stroke-width="0.75"/>
+<text x="16" y="184" class="section">MULTI-CORPUS CHECK (CANOLEAN --CHECK --BUNDLED-ONLY -J 8)</text>
+<text x="16" y="206.5" class="label">microsoft/CCF</text>
+<text x="186" y="206.5" text-anchor="end" class="meta">159 files</text>
+<rect x="204" y="195" width="16.17" height="15" rx="1.5" fill="#2b5c8f"/>
+<text x="227.17" y="206.5" class="val">4.95 s</text>
+<rect x="476" y="195" width="19.28" height="15" rx="1.5" fill="#2b5c8f"/>
+<text x="502.28" y="206.5" class="val">31.1 ms</text>
+<text x="16" y="232.5" class="label">Lean · Lake</text>
+<text x="186" y="232.5" text-anchor="end" class="meta">137 files</text>
+<rect x="204" y="221" width="18.13" height="15" rx="1.5" fill="#2b5c8f"/>
+<text x="229.13" y="232.5" class="val">5.55 s</text>
+<rect x="476" y="221" width="25.11" height="15" rx="1.5" fill="#2b5c8f"/>
+<text x="508.11" y="232.5" class="val">40.5 ms</text>
+<text x="16" y="258.5" class="label">Lean · Std</text>
+<text x="186" y="258.5" text-anchor="end" class="meta">473 files</text>
+<rect x="204" y="247" width="94.31" height="15" rx="1.5" fill="#2b5c8f"/>
+<line x1="236.67" y1="247" x2="236.67" y2="262" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="269.33" y1="247" x2="269.33" y2="262" stroke="#ffffff" stroke-width="1.4"/>
+<text x="305.31" y="258.5" class="val">28.87 s</text>
+<rect x="476" y="247" width="37.82" height="15" rx="1.5" fill="#2b5c8f"/>
+<line x1="507.00" y1="247" x2="507.00" y2="262" stroke="#ffffff" stroke-width="1.4"/>
+<text x="520.82" y="258.5" class="val">61.0 ms</text>
+<text x="16" y="284.5" class="label">Lean · Init</text>
+<text x="186" y="284.5" text-anchor="end" class="meta">569 files</text>
+<rect x="204" y="273" width="108.98" height="15" rx="1.5" fill="#2b5c8f"/>
+<line x1="236.67" y1="273" x2="236.67" y2="288" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="269.33" y1="273" x2="269.33" y2="288" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="302.00" y1="273" x2="302.00" y2="288" stroke="#ffffff" stroke-width="1.4"/>
+<text x="319.98" y="284.5" class="val">33.36 s</text>
+<rect x="476" y="273" width="36.33" height="15" rx="1.5" fill="#2b5c8f"/>
+<line x1="507.00" y1="273" x2="507.00" y2="288" stroke="#ffffff" stroke-width="1.4"/>
+<text x="519.33" y="284.5" class="val">58.6 ms</text>
+<text x="16" y="310.5" class="label">Lean · Lean</text>
+<text x="186" y="310.5" text-anchor="end" class="meta">910 files</text>
+<rect x="204" y="299" width="176.07" height="15" rx="1.5" fill="#2b5c8f"/>
+<line x1="236.67" y1="299" x2="236.67" y2="314" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="269.33" y1="299" x2="269.33" y2="314" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="302.00" y1="299" x2="302.00" y2="314" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="334.67" y1="299" x2="334.67" y2="314" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="367.33" y1="299" x2="367.33" y2="314" stroke="#ffffff" stroke-width="1.4"/>
+<text x="387.07" y="310.5" class="val">53.90 s</text>
+<rect x="476" y="299" width="36.70" height="15" rx="1.5" fill="#2b5c8f"/>
+<line x1="507.00" y1="299" x2="507.00" y2="314" stroke="#ffffff" stroke-width="1.4"/>
+<text x="519.70" y="310.5" class="val">59.2 ms</text>
+<line x1="204" y1="323" x2="400" y2="323" stroke="#d0d7de" stroke-width="0.75"/>
+<text x="204.00" y="337" text-anchor="start" class="tick">0 s</text>
+<text x="269.33" y="337" text-anchor="middle" class="tick">20 s</text>
+<text x="334.67" y="337" text-anchor="middle" class="tick">40 s</text>
+<text x="400.00" y="337" text-anchor="end" class="tick">60 s</text>
+<line x1="476" y1="323" x2="662" y2="323" stroke="#d0d7de" stroke-width="0.75"/>
+<text x="476.00" y="337" text-anchor="start" class="tick">0 ms</text>
+<text x="538.00" y="337" text-anchor="middle" class="tick">100 ms</text>
+<text x="600.00" y="337" text-anchor="middle" class="tick">200 ms</text>
+<text x="662.00" y="337" text-anchor="end" class="tick">300 ms</text>
+<line x1="16" y1="350" x2="784" y2="350" stroke="#d0d7de" stroke-width="0.75"/>
+<text x="16" y="366" class="note">Single-file invocation on CCF (154 files): canolean 0.24 s mean (0.19 s median, 2.19 s max) vs leanfmt 0.86 s mean (0.49 s median, 16.87 s max).</text>
+<text x="16" y="381" class="note">leanfmt runs lake exe fmt --check --jobs 4 per package (45.74 s with --jobs 8) on prebuilt modules; canolean --bundled-only loads bundled modules only.</text>
+</svg>
