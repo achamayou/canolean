@@ -11,6 +11,7 @@ A canonical source formatter for Lean 4, written in Rust with no external depend
 {: .fs-6 .fw-300 }
 
 [Getting started](getting-started.md){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[View on crates.io](https://crates.io/crates/canolean){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [View on GitHub](https://github.com/achamayou/canolean){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 ---
@@ -28,10 +29,12 @@ While formatting is canonical within a release, the canonical format itself may 
 
 Requires Rust 1.88+ and Lean 4.36.0.
 
+Install [Canolean 0.1.1 from crates.io](https://crates.io/crates/canolean/0.1.1):
+
 ```sh
-cargo install --offline --path .
+cargo install canolean --version 0.1.1
 canolean --check --bundled-only path/to/lean
 canolean --in-place --bundled-only path/to/lean
 ```
 
-See [Getting started](getting-started.md) for build and usage details.
+See [Getting started](getting-started.md) for installation, source builds and usage details.

@@ -16,20 +16,22 @@ If a file uses unsupported syntax, it fails with an error instead of guessing.
 > Canolean is experimental (`0.x`).
 > While formatting is canonical within a release, the canonical format itself may still change before `1.0`, and across future major releases.
 
-## Build and run
+## Install and run
 
 Requires Rust 1.88+ and Lean 4.36.0 (pinned in `lean-toolchain`, providing `lean` and `leanc`).
 
+Install [Canolean 0.1.1 from crates.io](https://crates.io/crates/canolean/0.1.1):
+
 ```sh
-cargo build --offline --release
-cargo install --offline --path .
-canolean examples/Basic.lean
+cargo install canolean --version 0.1.1
 printf 'def  answer:=42' | canolean
 canolean --check --bundled-only path/to/lean
 canolean --in-place --bundled-only --ext verso path/to/lean
 ```
 
-Output of `canolean examples/Basic.lean`:
+See [Getting started](docs/getting-started.md) for building from a repository checkout.
+
+Output of `canolean examples/Basic.lean` using the [included example](examples/Basic.lean):
 
 ```lean
 /-- A binary tree carrying values at its leaves. -/
@@ -57,7 +59,7 @@ theorem Tree.size_mirror (t : Tree α) : t.mirror.size = t.size := by
 
 ## Documentation
 
-- [Getting started](docs/getting-started.md): requirements, build and first runs.
+- [Getting started](docs/getting-started.md): requirements, installation, building from source and first runs.
 - [Command line](docs/command-line.md): modes, options, imports, exit status, errors and runtime lookup.
 - [Scope and limits](docs/scope-and-limits.md): supported syntax, coverage of Lean 4.36.0 and `microsoft/CCF`, and refusals.
 - [Extensions](docs/extensions.md): the `Extension` trait and the built-in Verso extension.
