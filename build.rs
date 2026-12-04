@@ -64,6 +64,27 @@ fn main() {
     println!("cargo:rerun-if-changed=lean-toolchain");
     println!("cargo:rerun-if-env-changed=ELAN_TOOLCHAIN");
     println!("cargo:rerun-if-env-changed=PATH");
+    println!("cargo:rerun-if-env-changed=DOCS_RS");
+
+    let output_dir = PathBuf::from(env::var_os("OUT_DIR").expect("OUT_DIR is set"));
+    let executable = output_dir.join(if cfg!(windows) {
+        "canolean-frontend.exe"
+    } else {
+        "canolean-frontend"
+    });
+    let executable = executable.to_str().expect("frontend path is UTF-8");
+
+    if env::var_os("DOCS_RS").is_some() {
+        // docs.rs builds rustdoc without a Lean toolchain installed.
+        fs::write(executable, []).expect("write placeholder frontend for docs.rs");
+        println!("cargo:rustc-env=CANOLEAN_FRONTEND={executable}");
+        println!(
+            "cargo:rustc-env=CANOLEAN_FRONTEND_HASH={:016x}",
+            fnv1a64(&[])
+        );
+        println!("cargo:rustc-env=CANOLEAN_LEAN_SYSROOT=");
+        return;
+    }
 
     let pin = include_str!("lean-toolchain").trim();
     let expected = pin
@@ -81,15 +102,8 @@ fn main() {
         }
     };
 
-    let output_dir = PathBuf::from(env::var_os("OUT_DIR").expect("OUT_DIR is set"));
     let c_source = output_dir.join("Frontend.c");
-    let executable = output_dir.join(if cfg!(windows) {
-        "canolean-frontend.exe"
-    } else {
-        "canolean-frontend"
-    });
     let c_source = c_source.to_str().expect("generated C path is UTF-8");
-    let executable = executable.to_str().expect("frontend path is UTF-8");
 
     run("lean", &["-c", c_source, "bridge/Frontend.lean"]);
     // As Lake compiles a release build. Without optimisation, the frontend's
