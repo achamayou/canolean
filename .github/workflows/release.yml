@@ -7,16 +7,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-26.04
             target: x86_64-unknown-linux-gnu
             archive: tar.gz
           - os: macos-latest
@@ -27,11 +35,14 @@ jobs:
             archive: zip
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Verify tag matches Cargo.toml version
         shell: bash
         run: |
-          crate_version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+          crate_version="$(cargo metadata --no-deps --offline --format-version 1 | jq -r '.packages[] | select(.name == "canolean") | .version')"
+          test -n "$crate_version"
           expected_tag="v${crate_version}"
           if [ "$GITHUB_REF_NAME" != "$expected_tag" ]; then
             echo "::error::Tag ${GITHUB_REF_NAME} does not match Cargo.toml version (${expected_tag})."
@@ -51,8 +62,12 @@ jobs:
 
       - name: Build release binary and run CLI tests
         run: |
-          cargo build --offline --release
-          cargo test --offline --release --test cli
+          cargo build --offline --locked --release
+          cargo test --offline --locked --release --test cli
+
+      - name: Verify crate packaging
+        if: runner.os == 'Linux'
+        run: cargo package --offline --locked
 
       - name: Package archive (Unix)
         if: matrix.archive == 'tar.gz'
@@ -74,6 +89,11 @@ jobs:
           Compress-Archive -Path "dist\$name" -DestinationPath "dist\$name.zip"
           Remove-Item -Recurse -Force "dist\$name"
 
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/canolean-*
+
       - name: Upload release archive
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -84,7 +104,7 @@ jobs:
   publish:
     name: Publish GitHub Release
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: write
@@ -101,23 +121,25 @@ jobs:
         working-directory: dist
         run: sha256sum canolean-* > SHA256SUMS
 
-      - name: Attest build provenance
+      - name: Attest SHA256SUMS provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: dist/*
+          subject-path: dist/SHA256SUMS
 
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --verify-tag \
-            --generate-notes
+          args=(--verify-tag --generate-notes)
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" dist/* "${args[@]}"
 
   publish-crate:
     name: Publish to crates.io
     needs: publish
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     environment:
       name: crates-io
@@ -127,6 +149,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Lean
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
