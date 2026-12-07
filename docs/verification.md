@@ -59,7 +59,7 @@ When break options were dropped, `certified_repaired_emitter_canonical` also ass
 
 The cover check uses it to discard dropped layouts.
 Only guards on the path the parser took and line breaks after line comments are marked necessary; rules that keep another parser from winning are not, because they can ask for more than Lean does.
-`tests/layout_rules.rs` tests this on Lean's own sources: layouts that break a necessary rule must not be read as the input.
+`tests/layout_rules.rs` tests this on CCF and on Lean's own sources: each kind of necessary rule is broken in turn, and Lean must not read the layout as the input.
 
 Separately, `Canolean/GuardSemantics.lean` is checked against Lean 4.36.0's parser to prove that each whitespace check tests the exact property our guards model (though not how the parser combines them).
 

@@ -805,6 +805,66 @@ fn the_account_of_the_parser_agrees_with_what_lean_read() {
     formatter.finish().unwrap();
 }
 
+/// A rule marked necessary lets the cover check discard every layout that
+/// breaks it, so Lean must read no such layout as the input. Each of these
+/// layouts breaks a rule that was once marked necessary, and Lean reads it
+/// as the input.
+#[test]
+fn a_rule_that_asks_for_more_than_lean_does_is_not_necessary() {
+    let mut formatter = Formatter::new().unwrap();
+    let carriage_return = "-- comment ending in a lone CR\r";
+    for (source, layout) in [
+        // A rule that keeps a parser Lean did not take from winning: the
+        // application must not go on to read `}"`, which starts no argument
+        // whatever precedes it.
+        (
+            "def f (x : Nat) : String := s!\"{x}\"\n",
+            "def f (x : Nat) : String := s!\"{x }\"\n",
+        ),
+        (
+            "def f (g : Nat → Nat) (x : Nat) : String := s!\"{g x}\"\n",
+            "def f (g : Nat → Nat) (x : Nat) : String := s!\"{g x\n}\"\n",
+        ),
+        // A rule that keeps two items apart: a comment starts wherever a
+        // token could, so it ends the number without a space.
+        ("def x := 1 -- c\n", "def x := 1-- c\n"),
+        // A rule that no layout meets, the input's included.
+        (carriage_return, carriage_return),
+    ] {
+        assert!(
+            formatter.reparses_identically(source, layout).unwrap(),
+            "{layout}"
+        );
+        let report = formatter
+            .fuzz_necessary_rules(layout, 1, 0, 0, false, &Default::default())
+            .unwrap();
+        assert!(report.failures.is_empty(), "{layout}: {report:#?}");
+    }
+    // What stays necessary is: one rule of every kind is broken in turn, and
+    // Lean reads none of the layouts as the input.
+    let source = "def f (g : Nat → Nat) (x : Nat) : IO Unit := do\n  \
+        IO.println s!\"{g x}\" -- shown\n  pure ()\n";
+    let report = formatter
+        .fuzz_necessary_rules(source, 1, usize::MAX, 0, false, &Default::default())
+        .unwrap();
+    assert!(report.failures.is_empty(), "{report:#?}");
+    for kind in &report.kinds {
+        assert!(report.tried.contains(kind), "{kind}: {report:#?}");
+    }
+    for kind in [
+        "Lean.Parser.Term.app: Ws",
+        "Lean.Parser.Term.app: ColGt",
+        "Lean.Parser.Term.doSeqIndent: ColGe",
+        "tokens: line comment: Linebreak",
+    ] {
+        assert!(
+            report.kinds.iter().any(|found| found == kind),
+            "{kind}: {report:#?}"
+        );
+    }
+    formatter.finish().unwrap();
+}
+
 /// The rules derived for a parsed module.
 fn derived(module: &Module) -> crate::Result<Vec<crate::obligations::Clause>> {
     let mut tokens: Vec<_> = (0..module.items.len())
