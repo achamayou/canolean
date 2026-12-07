@@ -267,3 +267,130 @@ impl Formatter {
         Ok(report)
     }
 }
+
+#[doc(hidden)]
+#[derive(Debug, Default)]
+pub struct NecessityReport {
+    /// Rules marked necessary.
+    pub necessary: usize,
+    /// Layouts that break a necessary rule and that Lean was asked to read.
+    pub layouts: usize,
+    /// Layouts that break a necessary rule and that Lean read as the input
+    /// all the same: the rule asks for more than Lean does.
+    pub failures: Vec<String>,
+}
+
+impl Formatter {
+    /// Tests the converse of the layout rules. A rule marked necessary claims
+    /// that Lean reads no layout that breaks it as the input, and the cover
+    /// check discards candidate layouts on that claim.
+    ///
+    /// With `candidates`, the layouts are the formatter's own candidates with
+    /// one break taken and no other. Otherwise the module is taken as it is
+    /// written and one separator at a time is changed at random. Where the
+    /// layout breaks a necessary rule, Lean must not read it as the input.
+    /// At most `reads` layouts are tried, each for a rule not yet tried.
+    #[doc(hidden)]
+    pub fn fuzz_necessary_rules(
+        &mut self,
+        source: &str,
+        seed: u64,
+        attempts: usize,
+        reads: usize,
+        candidates: bool,
+    ) -> Result<NecessityReport> {
+        let mut prepared = if candidates {
+            self.prepare(source)?
+        } else {
+            self.as_written(source)?
+        };
+        let clauses = prepared.rules()?;
+        // The breaks the candidates may take. Each is tried alone.
+        let mut breaks = Vec::new();
+        for piece in 0..prepared.pieces.len() {
+            if let Some(broken) = prepared.pieces[piece].broken.clone() {
+                let flat = prepared.pieces[piece].flat.clone();
+                prepared.apply(&Mutation {
+                    piece,
+                    flat,
+                    broken: None,
+                });
+                breaks.push((piece, broken));
+            }
+        }
+        let necessary: Vec<usize> = (0..clauses.len())
+            .filter(|&index| clauses[index].necessary)
+            .collect();
+        let mut report = NecessityReport {
+            necessary: necessary.len(),
+            ..NecessityReport::default()
+        };
+        let violated = |prepared: &Prepared| -> Vec<usize> {
+            let Some(limits) = crate::layout_core::bounds(&prepared.pieces) else {
+                return Vec::new();
+            };
+            let breaks = |index: &usize| {
+                crate::layout_core::refuted(&prepared.pieces, &limits, &clauses[*index].atoms)
+            };
+            necessary.iter().copied().filter(breaks).collect()
+        };
+        // The rules broken before any change are not tried. Lean read the
+        // module as it is written, so it must break none.
+        let mut tried = std::collections::HashSet::new();
+        for index in violated(&prepared) {
+            tried.insert(index);
+            if !candidates {
+                let rule = &prepared.report(&clauses)[index].1;
+                report
+                    .failures
+                    .push(format!("the input as written\n    breaks: {rule}"));
+            }
+        }
+        let mut random = Random(seed.wrapping_mul(0x2545_f491_4f6c_dd1d) | 1);
+        for _ in 0..attempts {
+            if report.layouts >= reads || (candidates && breaks.is_empty()) {
+                break;
+            }
+            let mutation = if candidates {
+                let (piece, flat) = breaks.swap_remove(random.below(breaks.len()));
+                Some(Mutation {
+                    piece,
+                    flat,
+                    broken: None,
+                })
+            } else {
+                prepared.mutation(&mut random)
+            };
+            let Some(mut mutation) = mutation else {
+                continue;
+            };
+            // One layout only: a break that was allowed is taken.
+            if let Some(broken) = mutation.broken.take() {
+                mutation.flat = broken;
+            }
+            if mutation.flat == prepared.pieces[mutation.piece].flat {
+                continue;
+            }
+            let previous = prepared.apply(&mutation);
+            let broken = violated(&prepared);
+            let mut fresh = false;
+            for &index in &broken {
+                fresh |= tried.insert(index);
+            }
+            if fresh {
+                report.layouts += 1;
+                let layout = prepared.layout(seed, 0)?;
+                if self.reads_as(&prepared.original, &layout)? {
+                    let rules = prepared.report(&clauses);
+                    let mut failure = prepared.describe(&mutation, &previous);
+                    for &index in &broken {
+                        failure.push_str(&format!("\n    breaks: {}", rules[index].1));
+                    }
+                    report.failures.push(failure);
+                }
+            }
+            prepared.apply(&previous);
+        }
+        Ok(report)
+    }
+}

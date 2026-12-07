@@ -53,6 +53,14 @@ This contract is tested against the real Lean parser rather than proved:
 - `tests/ccf_corpus.rs` formats all 159 Lean files in a pinned `microsoft/CCF` snapshot and checks that Lean parses each output back to the same syntax, tokens, and comments, and that formatting it a second time produces no changes.
 - `tests/layout_rules.rs` tests other candidate layouts besides the winner, plus random separator mutations that the rules still certify, across both CCF and Lean's own sources.
 
+When break options were dropped, `certified_repaired_emitter_canonical` also assumes the converse for the rules marked necessary (`NecessaryContract`):
+
+> If Lean accepts a module, it accepts the same tokens and comments under no whitespace that breaks one of the module's necessary rules.
+
+The cover check uses it to discard dropped layouts.
+Only guards on the path the parser took and line breaks after line comments are marked necessary; rules that keep another parser from winning are not, because they can ask for more than Lean does.
+`tests/layout_rules.rs` tests this on Lean's own sources: layouts that break a necessary rule must not be read as the input.
+
 Separately, `Canolean/GuardSemantics.lean` is checked against Lean 4.36.0's parser to prove that each whitespace check tests the exact property our guards model (though not how the parser combines them).
 
 ## Other assumptions

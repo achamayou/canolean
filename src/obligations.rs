@@ -621,7 +621,6 @@ impl<'a, 't> Engine<'a, 't> {
             ));
             return;
         }
-        let mut dropped = false;
         let mut variants: Vec<Vec<Check>> = vec![Vec::new()];
         for lit in lits {
             let choices: Vec<Check> = match lit {
@@ -641,7 +640,6 @@ impl<'a, 't> Engine<'a, 't> {
             };
             if matches!(lit, Lit::Fail(_)) && variants.len() * choices.len() > 16 {
                 // Too many rules: leaving the group out asks for more.
-                dropped = true;
                 continue;
             }
             variants = variants
@@ -657,12 +655,14 @@ impl<'a, 't> Engine<'a, 't> {
                 })
                 .collect();
         }
-        let necessary = !dropped && variants.len() == 1;
+        // The walk may find ways the parser cannot take, so Lean may read a
+        // layout that meets all a way assumes as the input all the same: the
+        // rule is not known to be necessary.
         for checks in variants {
             self.clauses.push(Rule {
                 checks,
                 origin: origin.clone(),
-                necessary,
+                necessary: false,
             });
         }
     }

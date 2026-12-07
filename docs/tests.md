@@ -24,7 +24,8 @@ cargo test --offline --release --test layout_rules -- --ignored --nocapture
 - `ccf_corpus` formats every file and asks Lean to parse the output, checking that the syntax matches the input and that formatting it again changes nothing.
 - `layout_rules` fuzz-tests the derived layout rules against Lean (well beyond the layouts the formatter itself emits) on both CCF and Lean's own toolchain sources.
   On Lean's sources, it also tests rules for syntax the formatter doesn't lay out, starting from each file as written.
-  Running across all of Lean's sources takes about 15 minutes on a 10-core machine; set `CANOLEAN_SOURCES_STRIDE=n` to sample every n-th file.
+  It also tests the rules marked necessary, which the cover check relies on: Lean must not read a layout that breaks one as the input.
+  Running across all of Lean's sources takes about 25 minutes on a 10-core machine; set `CANOLEAN_SOURCES_STRIDE=n` to sample every n-th file.
 
 ## Lean toolchain sources
 

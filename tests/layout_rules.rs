@@ -544,3 +544,86 @@ fn verso_extension_preserves_parse_on_lean_verso_sources() {
         files.len()
     );
 }
+
+/// The converse of the layout rules, tested on Lean's own sources. A rule
+/// marked necessary lets the cover check discard every candidate layout that
+/// breaks it, so Lean must read no such layout as the input. Each file is
+/// tried twice: from the formatter's candidates with one break taken, and
+/// from the file as written with one separator changed at random. The most
+/// frequent rules that ask for more than Lean does are printed.
+#[test]
+#[ignore = "takes several minutes"]
+fn lean_reads_no_layout_that_breaks_a_necessary_rule() {
+    let number = |name: &str, default: u64| {
+        std::env::var(name)
+            .ok()
+            .and_then(|value| value.parse().ok())
+            .unwrap_or(default)
+    };
+    let seed = number("CANOLEAN_FUZZ_SEED", 1);
+    let attempts = number("CANOLEAN_FUZZ_ATTEMPTS", 4000) as usize;
+    let reads = number("CANOLEAN_LAYOUT_SAMPLES", 7) as usize;
+    let threads = number("CANOLEAN_TEST_THREADS", 4);
+    let (root, files) = toolchain_sources();
+    let next = AtomicUsize::new(0);
+    let tally = Mutex::new(([0usize; 4], BTreeMap::<String, (usize, String)>::new()));
+    std::thread::scope(|scope| {
+        for _ in 0..threads {
+            scope.spawn(|| {
+                loop {
+                    let index = next.fetch_add(1, Ordering::Relaxed);
+                    let Some(path) = files.get(index) else {
+                        break;
+                    };
+                    let name = path.strip_prefix(&root).unwrap().display().to_string();
+                    let source = fs::read_to_string(path).unwrap();
+                    let mut formatter = Formatter::with_context(true).unwrap();
+                    let seed = seed + index as u64;
+                    let reports = [true, false].map(|candidates| {
+                        formatter.fuzz_necessary_rules(&source, seed, attempts, reads, candidates)
+                    });
+                    formatter.finish().unwrap();
+                    let mut tally = tally.lock().unwrap();
+                    for (mode, report) in reports.into_iter().enumerate() {
+                        let Ok(report) = report else {
+                            continue;
+                        };
+                        tally.0[mode] += 1;
+                        tally.0[2] += report.layouts;
+                        tally.0[3] += report.failures.len();
+                        for failure in &report.failures {
+                            for line in failure.lines().filter(|line| line.contains("breaks: ")) {
+                                let rule = line.trim().split(": ").nth(1).unwrap_or_default();
+                                let entry = tally
+                                    .1
+                                    .entry(shape(rule))
+                                    .or_insert((0, format!("{name}: {failure}")));
+                                entry.0 += 1;
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+    let (counts, reasons) = tally.into_inner().unwrap();
+    let mut reasons: Vec<_> = reasons.into_iter().collect();
+    reasons.sort_by_key(|(_, (count, _))| std::cmp::Reverse(*count));
+    for (reason, (count, example)) in reasons.iter().take(number("CANOLEAN_REASONS", 25) as usize) {
+        println!(
+            "{count:6}  {}\n        e.g. {}",
+            reason.chars().take(300).collect::<String>(),
+            example.chars().take(900).collect::<String>()
+        );
+    }
+    println!(
+        "{} of {} files with candidates, {} with rules as written; {} layouts that break a necessary rule read, {} read as the input",
+        counts[0],
+        files.len(),
+        counts[1],
+        counts[2],
+        counts[3]
+    );
+    assert_eq!(counts[3], 0);
+    assert!(counts[2] > 0, "no layout breaks a necessary rule");
+}
