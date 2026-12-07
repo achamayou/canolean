@@ -40,7 +40,7 @@ These use the build-time Lean toolchain's sources, or `LEAN_SYSROOT` if set.
 
 ## CI
 
-`.github/workflows/ci.yml` runs these suites on every pull request and push to `main` (sampling every fifth file of Lean's sources) in about fifteen minutes.
+`.github/workflows/ci.yml` runs these suites on every pull request and push to `main` (sampling every fifth file of Lean's sources) in about twelve minutes.
 It also checks `cargo fmt --check`, Clippy with `-D warnings -F unsafe_code`, the declared MSRV, zero external Cargo dependencies, `canolean --check` on the repo's Lean package, `grammar/` freshness against `lean grammar/Extract.lean`, `leanchecker` + `axiom-audit` on `Canolean`, and the Charon/Aeneas extraction, kernel replay, and axiom gate via `proofs/check.sh`.
 
 ## Contributing
