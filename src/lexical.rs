@@ -178,14 +178,15 @@ pub(crate) fn clauses(
         if item.text.ends_with('\r') {
             // Lean reads a carriage return and a line feed as one line feed,
             // so a line break after the item would change it. No layout is
-            // allowed: the clause has no atom.
+            // allowed: the clause has no atom. Lean read the input, which
+            // breaks it like any other layout, so it is not necessary.
             result.push(Clause {
                 atoms: Vec::new(),
                 origin: format!(
                     "tokens: `{}` ends in a carriage return",
                     item.text.trim_end()
                 ),
-                necessary: true,
+                necessary: false,
             });
         } else if item.text.contains("\r\n") {
             // One pass of Lean's CRLF normalization left CRLF inside the item
@@ -196,7 +197,7 @@ pub(crate) fn clauses(
                     "tokens: `{}` contains a carriage return before a line feed",
                     first_line(item).trim_end()
                 ),
-                necessary: true,
+                necessary: false,
             });
         }
     }
@@ -269,7 +270,9 @@ pub(crate) fn clauses(
                     first_line(left),
                     first_line(right)
                 ),
-                necessary: true,
+                // Not every such pair is read differently, a token before a
+                // comment for one.
+                necessary: false,
             }),
             Some(gaps) => result.push(Clause {
                 atoms: (index..index + gaps).map(ws).collect(),
@@ -277,7 +280,7 @@ pub(crate) fn clauses(
                     "tokens: `{}` and the {gaps} items after it are read differently when joined",
                     first_line(left)
                 ),
-                necessary: true,
+                necessary: false,
             }),
             None => {}
         }

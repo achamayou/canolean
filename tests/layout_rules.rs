@@ -544,3 +544,141 @@ fn verso_extension_preserves_parse_on_lean_verso_sources() {
         files.len()
     );
 }
+
+/// The converse of the layout rules. A rule marked necessary lets the cover
+/// check discard every candidate layout that breaks it, so Lean must read no
+/// such layout as the input. Each file is tried twice: from the formatter's
+/// candidates with one break taken, and from the file as written with one
+/// separator changed so as to break one necessary rule. Every kind of
+/// necessary rule is broken in some file, if it can be. The rules that ask
+/// for more than Lean does are printed, then the kinds that no layout broke.
+fn necessary_rules_hold(root: &Path, files: &[PathBuf]) {
+    let number = |name: &str, default: u64| {
+        std::env::var(name)
+            .ok()
+            .and_then(|value| value.parse().ok())
+            .unwrap_or(default)
+    };
+    let seed = number("CANOLEAN_FUZZ_SEED", 1);
+    let attempts = number("CANOLEAN_FUZZ_ATTEMPTS", 4000) as usize;
+    let reads = number("CANOLEAN_LAYOUT_SAMPLES", 7) as usize;
+    let threads = number("CANOLEAN_TEST_THREADS", 4);
+    let next = AtomicUsize::new(0);
+    #[derive(Default)]
+    struct Found {
+        candidates: usize,
+        written: usize,
+        layouts: usize,
+        failures: BTreeMap<String, (usize, String)>,
+        /// For each kind of necessary rule, the files that have it and
+        /// whether a layout that breaks it was read.
+        kinds: BTreeMap<String, (usize, bool)>,
+    }
+    let found = Mutex::new(Found::default());
+    std::thread::scope(|scope| {
+        for _ in 0..threads {
+            scope.spawn(|| {
+                loop {
+                    let index = next.fetch_add(1, Ordering::Relaxed);
+                    let Some(path) = files.get(index) else {
+                        break;
+                    };
+                    let name = path.strip_prefix(root).unwrap().display().to_string();
+                    let source = fs::read_to_string(path).unwrap();
+                    let mut formatter = Formatter::with_context(true).unwrap();
+                    let seed = seed + index as u64;
+                    // The kinds of rule that a layout read so far breaks.
+                    let covered: std::collections::HashSet<String> = {
+                        let found = found.lock().unwrap();
+                        let covered = found.kinds.iter().filter(|(_, (_, tried))| *tried);
+                        covered.map(|(kind, _)| kind.clone()).collect()
+                    };
+                    let reports = [true, false].map(|candidates| {
+                        formatter.fuzz_necessary_rules(
+                            &source, seed, attempts, reads, candidates, &covered,
+                        )
+                    });
+                    formatter.finish().unwrap();
+                    let mut found = found.lock().unwrap();
+                    for (candidates, report) in [true, false].into_iter().zip(reports) {
+                        let Ok(report) = report else {
+                            continue;
+                        };
+                        if candidates {
+                            found.candidates += 1;
+                        } else {
+                            found.written += 1;
+                            for kind in &report.kinds {
+                                found.kinds.entry(kind.clone()).or_default().0 += 1;
+                            }
+                        }
+                        found.layouts += report.layouts;
+                        for kind in report.tried {
+                            found.kinds.entry(kind).or_default().1 = true;
+                        }
+                        for failure in &report.failures {
+                            for line in failure.lines().filter(|line| line.contains("breaks: ")) {
+                                let rule = line.trim().split(": ").nth(1).unwrap_or_default();
+                                let entry = found
+                                    .failures
+                                    .entry(shape(rule))
+                                    .or_insert((0, format!("{name}: {failure}")));
+                                entry.0 += 1;
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+    let found = found.into_inner().unwrap();
+    let listed = number("CANOLEAN_REASONS", 25) as usize;
+    let mut failures: Vec<_> = found.failures.iter().collect();
+    failures.sort_by_key(|(_, (count, _))| std::cmp::Reverse(*count));
+    for (reason, (count, example)) in failures.iter().take(listed) {
+        println!(
+            "{count:6}  {}\n        e.g. {}",
+            reason.chars().take(300).collect::<String>(),
+            example.chars().take(900).collect::<String>()
+        );
+    }
+    let mut untried: Vec<_> = found
+        .kinds
+        .iter()
+        .filter(|(_, (_, tried))| !tried)
+        .collect();
+    untried.sort_by_key(|(_, (files, _))| std::cmp::Reverse(*files));
+    for (kind, (files, _)) in untried.iter().take(listed) {
+        println!("{files:6}  files have a necessary rule no layout broke: {kind}");
+    }
+    let failed: usize = found.failures.values().map(|(count, _)| count).sum();
+    println!(
+        "{} of {} files with candidates, {} with rules as written; {} of {} kinds of necessary rule broken; {} layouts that break a necessary rule read, {} rules broken by a layout read as the input",
+        found.candidates,
+        files.len(),
+        found.written,
+        found.kinds.len() - untried.len(),
+        found.kinds.len(),
+        found.layouts,
+        failed
+    );
+    assert_eq!(failed, 0);
+    assert!(found.layouts > 0, "no layout breaks a necessary rule");
+}
+
+/// On Lean's own sources.
+#[test]
+#[ignore = "takes several minutes"]
+fn lean_reads_no_layout_that_breaks_a_necessary_rule() {
+    let (root, files) = toolchain_sources();
+    necessary_rules_hold(&root, &files);
+}
+
+/// On the CCF corpus, where the cover check does discard layouts by a
+/// necessary rule.
+#[test]
+#[ignore = "requires a clean CCF source snapshot at CANOLEAN_CCF_CORPUS"]
+fn lean_accepts_no_ccf_layout_that_breaks_a_necessary_rule() {
+    let (root, files) = ccf_sources();
+    necessary_rules_hold(&root, &files);
+}
