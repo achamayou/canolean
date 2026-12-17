@@ -462,8 +462,8 @@ planner, and is neither extracted nor proved.
 
 | Component | Pin |
 | --- | --- |
-| Aeneas | `b434e6e83413c88a359dd15a2068885ccc4744c2` |
-| Charon | `d8d7ce8db0d39b017f79d139ecf838134e22c14e` |
+| Aeneas | `ab0f2177190919e93e9ad19ede397c239ab229eb` |
+| Charon | `bea3fcc27f625ee05ffe2a1acd1d761e8d2f32b9` |
 | Rust extraction toolchain | `nightly-2026-11-25` |
 | Lean toolchain | `4.36.0` |
 
