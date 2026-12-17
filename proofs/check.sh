@@ -3,8 +3,8 @@ set -euo pipefail
 
 : "${AENEAS_HOME:?Set AENEAS_HOME to the existing pinned Aeneas checkout}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
-expected_aeneas=b434e6e83413c88a359dd15a2068885ccc4744c2
-expected_charon=d8d7ce8db0d39b017f79d139ecf838134e22c14e
+expected_aeneas=ab0f2177190919e93e9ad19ede397c239ab229eb
+expected_charon=bea3fcc27f625ee05ffe2a1acd1d761e8d2f32b9
 test "$(git -C "$AENEAS_HOME" rev-parse HEAD)" = "$expected_aeneas"
 test "$(git -C "$AENEAS_HOME/charon" rev-parse HEAD)" = "$expected_charon"
 
