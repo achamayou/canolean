@@ -134,8 +134,8 @@ jobs:
     env:
       # Nightly release built from the Aeneas revision pinned in proofs/check.sh.
       # It bundles the matching Charon binaries and a prebuilt Lean backend.
-      AENEAS_RELEASE: nightly-2026.11.30-b434e6e
-      AENEAS_RELEASE_SHA256: c53d0b3d90d6fc5b87aebbdb02c3bb1b62827eda8d40f9dbee0c9745e7cea0d9
+      AENEAS_RELEASE: nightly-2026.12.17-ab0f217
+      AENEAS_RELEASE_SHA256: 1fdbe34716043b274498bd8d565b42394826fbc1f18450156039f16214e1b2e0
       AENEAS_HOME: ${{ github.workspace }}/../aeneas
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
